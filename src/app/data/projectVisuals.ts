@@ -129,7 +129,7 @@ export const visualTypeLabel: Record<VisualItem['type'], string> = {
 export const visualTypeColor: Record<VisualItem['type'], string> = {
   wireframe: '#6B8CFF',
   userflow: '#4ADE80',
-  hifi: '#D68B42',
+  hifi: 'var(--accent)',
   research: '#F472B6',
   prototype: '#A78BFA',
 };

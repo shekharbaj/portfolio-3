@@ -37,22 +37,22 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
           transition={{ duration: 0.3 }}
           className="relative w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border overflow-hidden"
-          style={{ background: 'var(--bg-primary)', borderColor: 'rgba(214,139,66,0.35)' }}
+          style={{ background: 'var(--bg-primary)', borderColor: 'rgba(99,102,241,0.35)' }}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Modal header */}
           <div className="flex items-start justify-between p-5 border-b flex-shrink-0" style={{ borderColor: 'var(--border-dark)' }}>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded text-xs text-[#D68B42] border"
-                  style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
+                <span className="px-2 py-0.5 rounded text-xs text-[var(--accent)] border"
+                  style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
                   {cert.year}
                 </span>
               </div>
-              <h3 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.25rem', lineHeight: 1.3, color: 'var(--text-primary)' }}>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', lineHeight: 1.3, color: 'var(--text-primary)' }}>
                 {cert.title}
               </h3>
-              <p className="text-[#D68B42] text-sm mt-0.5">{cert.issuer}</p>
+              <p className="text-[var(--accent)] text-sm mt-0.5">{cert.issuer}</p>
             </div>
             <button
               onClick={onClose}
@@ -60,7 +60,7 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
               style={{ color: 'var(--text-muted)' }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.color = 'var(--text-primary)';
-                e.currentTarget.style.background = 'rgba(214,139,66,0.1)';
+                e.currentTarget.style.background = 'rgba(99,102,241,0.1)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.color = 'var(--text-muted)';
@@ -83,7 +83,7 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
               />
             ) : cert.externalUrl && !cert.pdfUrl ? (
               <div className="flex flex-col items-center justify-center h-full min-h-[300px] p-10 text-center">
-                <FileText className="w-16 h-16 text-[#D68B42] mb-6 opacity-60" />
+                <FileText className="w-16 h-16 text-[var(--accent)] mb-6 opacity-60" />
                 <p className="mb-2" style={{ lineHeight: 1.8, color: 'var(--text-secondary)' }}>{cert.description}</p>
                 <p className="text-sm mb-8" style={{ color: 'var(--text-muted)' }}>This certificate is hosted on an external platform.</p>
                 <a
@@ -91,7 +91,7 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-[#0A0A0A] transition-all hover:shadow-lg"
-                  style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}
                 >
                   <ExternalLink className="w-4 h-4" />
                   Open Certificate
@@ -105,7 +105,7 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-[#0A0A0A]"
-                  style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}
+                  style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}
                 >
                   <ExternalLink className="w-4 h-4" />
                   Open PDF
@@ -121,8 +121,8 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
                 href={cert.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[#D68B42] border transition-all hover:bg-[#D68B42]/5"
-                style={{ borderColor: 'rgba(214,139,66,0.35)' }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[var(--accent)] border transition-all hover:bg-[var(--accent)]/5"
+                style={{ borderColor: 'rgba(99,102,241,0.35)' }}
               >
                 <FileText className="w-4 h-4" />
                 Open in New Tab
@@ -134,7 +134,7 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[#0A0A0A] transition-all hover:shadow-lg"
-                style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}
+                style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}
               >
                 <ExternalLink className="w-4 h-4" />
                 Verify in HFI Directory
@@ -145,8 +145,8 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
                 href={cert.externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[#D68B42] border transition-all hover:bg-[#D68B42]/5"
-                style={{ borderColor: 'rgba(214,139,66,0.35)' }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-[var(--accent)] border transition-all hover:bg-[var(--accent)]/5"
+                style={{ borderColor: 'rgba(99,102,241,0.35)' }}
               >
                 <ExternalLink className="w-4 h-4" />
                 View Certificate
@@ -170,15 +170,15 @@ function CertificateModal({ cert, onClose }: { cert: CertInfo; onClose: () => vo
 
 /* ── helpers ── */
 function GoldDivider() {
-  return <div className="h-px my-16" style={{ background: 'linear-gradient(90deg, transparent, rgba(214,139,66,0.4), transparent)' }} />;
+  return <div className="h-px my-16" style={{ background: 'linear-gradient(90deg, transparent, rgba(99,102,241,0.4), transparent)' }} />;
 }
 
 function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
     <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-      style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-      <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-      <span className="text-xs text-[#D68B42] tracking-wider uppercase">{children}</span>
+      style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+      <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+      <span className="text-xs text-[var(--accent)] tracking-wider uppercase">{children}</span>
     </div>
   );
 }
@@ -436,7 +436,7 @@ export function About() {
           className="text-center mb-20"
         >
           <SectionBadge>About</SectionBadge>
-          <h1 className="mb-4" style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15, color: 'var(--text-primary)' }}>
+          <h1 className="mb-4" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15, color: 'var(--text-primary)' }}>
             The Designer Behind{' '}
             <span className="italic" style={{ color: 'var(--accent-gold)' }}>
               the Work
@@ -457,18 +457,18 @@ export function About() {
               className="space-y-6"
             >
               <SectionBadge>Bio</SectionBadge>
-              <h2 style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--text-primary)' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', color: 'var(--text-primary)' }}>
                 Bimlendu Shekhar Bajpayee
               </h2>
               <p style={{ lineHeight: 1.9, color: 'var(--text-secondary)' }}>
-                Senior UX & Product Designer with <strong className="text-[#D68B42]">15+ years</strong> of experience designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <strong style={{ color: 'var(--text-primary)' }}>Coforge Ltd</strong>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
+                Senior UX & Product Designer with <strong className="text-[var(--accent)]">15+ years</strong> of experience designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <strong style={{ color: 'var(--text-primary)' }}>Coforge Ltd</strong>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
               </p>
               <p style={{ lineHeight: 1.9, color: 'var(--text-muted)' }}>
-                Passionate about <strong className="text-[#D68B42]">Design Systems</strong>, <strong className="text-[#D68B42]">Accessibility (WCAG/W3C)</strong>, and delivering measurable impact for clients like <strong style={{ color: 'var(--text-primary)' }}>Post Office UK</strong> and <strong style={{ color: 'var(--text-primary)' }}>APEX FAC UK</strong>. My work bridges the gap between complex business requirements and delightful user experiences.
+                Passionate about <strong className="text-[var(--accent)]">Design Systems</strong>, <strong className="text-[var(--accent)]">Accessibility (WCAG/W3C)</strong>, and delivering measurable impact for clients like <strong style={{ color: 'var(--text-primary)' }}>Post Office UK</strong> and <strong style={{ color: 'var(--text-primary)' }}>APEX FAC UK</strong>. My work bridges the gap between complex business requirements and delightful user experiences.
               </p>
 
               {/* HFI CUA Badge – real image */}
-              <div className="flex items-center gap-5 p-4 rounded-xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
+              <div className="flex items-center gap-5 p-4 rounded-xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
                 <img
                   src={hfiBadgeImg}
                   alt="HFI CUA™ Certified Usability Analyst Badge"
@@ -478,11 +478,11 @@ export function About() {
                 <div>
                   <p className="font-medium" style={{ color: 'var(--text-primary)' }}>HFI CUA™ Certified</p>
                   <p className="text-sm mt-0.5" style={{ lineHeight: 1.7, color: 'var(--text-muted)' }}>
-                    As an <strong className="text-[#D68B42]">HFI Certified Usability Analyst</strong>, I bring rigorous usability methodology to every project — ensuring designs are not just beautiful, but measurably effective, accessible, and human-centered.
+                    As an <strong className="text-[var(--accent)]">HFI Certified Usability Analyst</strong>, I bring rigorous usability methodology to every project — ensuring designs are not just beautiful, but measurably effective, accessible, and human-centered.
                   </p>
                   <button
                     onClick={() => setOpenCert(certifications[0])}
-                    className="mt-2 text-xs text-[#D68B42] hover:text-[#E6A664] transition-colors underline underline-offset-2"
+                    className="mt-2 text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors underline underline-offset-2"
                   >
                     View Certificate →
                   </button>
@@ -498,7 +498,7 @@ export function About() {
               className="rounded-2xl p-6 border space-y-4 lg:sticky lg:top-24"
               style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
             >
-              <h3 className="text-[#D68B42] text-sm uppercase tracking-widest">Quick Facts</h3>
+              <h3 className="text-[var(--accent)] text-sm uppercase tracking-widest">Quick Facts</h3>
               {[
                 { label: 'Location', value: 'Noida, Delhi, India' }, { label: 'Currently at', value: 'Coforge Ltd' }, { label: 'Experience', value: '15+ Years' }, { label: 'Certification', value: 'HFI CUA™' }, { label: 'Email', value: 'bimal.sb@gmail.com' }, { label: 'Phone', value: '+91-9717463399' }, ].map((item) => (
                 <div key={item.label} className="flex justify-between items-start border-b pb-3" style={{ borderColor: 'var(--border-dark)' }}>
@@ -522,8 +522,8 @@ export function About() {
                   LinkedIn Profile ↗
                 </a>
                 <a href="https://www.behance.net/shekharb" target="_blank" rel="noopener noreferrer"
-                  className="flex items-center justify-center py-2.5 rounded-lg text-sm font-medium text-[#D68B42] border transition-all hover:bg-[#D68B42]/5"
-                  style={{ borderColor: 'rgba(214,139,66,0.35)' }}>
+                  className="flex items-center justify-center py-2.5 rounded-lg text-sm font-medium text-[var(--accent)] border transition-all hover:bg-[var(--accent)]/5"
+                  style={{ borderColor: 'rgba(99,102,241,0.35)' }}>
                   Behance Portfolio ↗
                 </a>
               </div>
@@ -537,7 +537,7 @@ export function About() {
         <section id="skills">
           <div className="mb-10">
             <SectionBadge>Skills</SectionBadge>
-            <h2 style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', color: 'var(--text-primary)' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', color: 'var(--text-primary)' }}>
               Expertise &{' '}
               <span className="italic" style={{ color: 'var(--accent-gold)' }}>
                 Capabilities
@@ -555,11 +555,11 @@ export function About() {
                 transition={{ delay: gi * 0.1 }}
                 className="p-5 rounded-2xl border transition-all duration-300"
                 style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.35)'; e.currentTarget.style.background = 'var(--bg-card)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.35)'; e.currentTarget.style.background = 'var(--bg-card)'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; e.currentTarget.style.background = 'var(--bg-secondary)'; }}
               >
                 <div className="flex items-center space-x-2 mb-4">
-                  <div className="p-1.5 rounded-lg text-[#D68B42]" style={{ background: 'rgba(214,139,66,0.1)' }}>
+                  <div className="p-1.5 rounded-lg text-[var(--accent)]" style={{ background: 'rgba(99,102,241,0.1)' }}>
                     {group.icon}
                   </div>
                   <h3 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{group.title}</h3>
@@ -567,7 +567,7 @@ export function About() {
                 <div className="space-y-2">
                   {group.skills.map((skill) => (
                     <div key={skill} className="flex items-center space-x-2">
-                      <div className="w-1 h-1 rounded-full bg-[#D68B42] flex-shrink-0" />
+                      <div className="w-1 h-1 rounded-full bg-[var(--accent)] flex-shrink-0" />
                       <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{skill}</span>
                     </div>
                   ))}
@@ -583,7 +583,7 @@ export function About() {
         <section id="experience">
           <div className="mb-12">
             <SectionBadge>Experience</SectionBadge>
-            <h2 style={{ fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', color: 'var(--text-primary)' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)', color: 'var(--text-primary)' }}>
               Career{' '}
               <span className="italic" style={{ color: 'var(--accent-gold)' }}>
                 Timeline
@@ -593,7 +593,7 @@ export function About() {
 
           <div className="relative">
             {/* Vertical gold line */}
-            <div className="absolute left-4 top-0 bottom-0 w-px hidden sm:block" style={{ background: 'linear-gradient(to bottom, #D68B42, rgba(214,139,66,0.1))' }} />
+            <div className="absolute left-4 top-0 bottom-0 w-px hidden sm:block" style={{ background: 'linear-gradient(to bottom, var(--accent), rgba(99,102,241,0.1))' }} />
 
             <div className="space-y-10">
               {mainExperience.map((exp, i) => (
@@ -608,22 +608,22 @@ export function About() {
                   {/* Timeline dot */}
                   <div className="hidden sm:flex absolute left-0 top-2 w-8 h-8 rounded-full items-center justify-center border-2 z-10"
                     style={{
-                      background: exp.isCurrent ? 'linear-gradient(135deg, #D68B42, #E6A664)' : 'var(--bg-card)', borderColor: exp.isCurrent ? '#D68B42' : 'var(--border-dark)', }}>
+                      background: exp.isCurrent ? 'linear-gradient(135deg, var(--accent), var(--accent-hover))' : 'var(--bg-card)', borderColor: exp.isCurrent ? 'var(--accent)' : 'var(--border-dark)', }}>
                     {exp.isCurrent && <div className="w-2 h-2 rounded-full bg-[#0A0A0A]" />}
                   </div>
 
                   <div className="p-6 rounded-2xl border transition-all duration-300"
                     style={{
-                      background: exp.isCurrent ? 'rgba(214,139,66,0.04)' : 'var(--bg-secondary)', borderColor: exp.isCurrent ? 'rgba(214,139,66,0.3)' : 'var(--border-dark)', }}>
+                      background: exp.isCurrent ? 'rgba(99,102,241,0.04)' : 'var(--bg-secondary)', borderColor: exp.isCurrent ? 'rgba(99,102,241,0.3)' : 'var(--border-dark)', }}>
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                       <div>
-                        <h3 className="font-medium" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.15rem' }}>{exp.company}</h3>
-                        <p className="text-[#D68B42] text-sm mt-0.5">{exp.role}</p>
+                        <h3 className="font-medium" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.15rem' }}>{exp.company}</h3>
+                        <p className="text-[var(--accent)] text-sm mt-0.5">{exp.role}</p>
                       </div>
                       <div className="flex items-center space-x-2">
                         {exp.isCurrent && (
                           <span className="px-2 py-0.5 rounded-full text-xs text-[#0A0A0A] font-medium"
-                            style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}>
+                            style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}>
                             Current
                           </span>
                         )}
@@ -642,26 +642,26 @@ export function About() {
                           const duration = parseDuration(proj.period);
                           return (
                             <div key={proj.name} className="rounded-lg border overflow-hidden"
-                              style={{ borderColor: isOpen ? 'rgba(214,139,66,0.35)' : 'var(--border-dark)' }}>
+                              style={{ borderColor: isOpen ? 'rgba(99,102,241,0.35)' : 'var(--border-dark)' }}>
                               {/* Clickable header row */}
                               <button
                                 onClick={() => toggleProject(key)}
                                 className="w-full flex items-center justify-between px-3 py-2.5 text-left transition-colors"
-                                style={{ background: isOpen ? 'rgba(214,139,66,0.07)' : 'rgba(214,139,66,0.04)' }}
+                                style={{ background: isOpen ? 'rgba(99,102,241,0.07)' : 'rgba(99,102,241,0.04)' }}
                               >
                                 <span className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>— {proj.name}</span>
                                 <div className="flex items-center gap-2 flex-shrink-0">
                                   <div className="text-right">
                                     <span className="text-xs block" style={{ color: 'var(--text-muted)' }}>{proj.period}</span>
                                     {duration && (
-                                      <span className="text-[#D68B42] text-[10px]">{duration}</span>
+                                      <span className="text-[var(--accent)] text-[10px]">{duration}</span>
                                     )}
                                   </div>
                                   <motion.div
                                     animate={{ rotate: isOpen ? 180 : 0 }}
                                     transition={{ duration: 0.2 }}
                                   >
-                                    <ChevronDown className="w-3.5 h-3.5 text-[#D68B42]" />
+                                    <ChevronDown className="w-3.5 h-3.5 text-[var(--accent)]" />
                                   </motion.div>
                                 </div>
                               </button>
@@ -676,21 +676,21 @@ export function About() {
                                     transition={{ duration: 0.28, ease: 'easeInOut' }}
                                     style={{ overflow: 'hidden' }}
                                   >
-                                    <div className="px-4 pb-4 pt-3 space-y-4 border-t" style={{ borderColor: 'rgba(214,139,66,0.15)' }}>
+                                    <div className="px-4 pb-4 pt-3 space-y-4 border-t" style={{ borderColor: 'rgba(99,102,241,0.15)' }}>
                                       <div>
-                                        <span className="text-[10px] text-[#D68B42] uppercase tracking-widest">Role</span>
+                                        <span className="text-[10px] text-[var(--accent)] uppercase tracking-widest">Role</span>
                                         <p className="text-sm mt-0.5" style={{ color: 'var(--text-secondary)' }}>{proj.details.role}</p>
                                       </div>
                                       <div>
-                                        <span className="text-[10px] text-[#D68B42] uppercase tracking-widest">Overview</span>
+                                        <span className="text-[10px] text-[var(--accent)] uppercase tracking-widest">Overview</span>
                                         <p className="text-sm mt-0.5" style={{ lineHeight: 1.7, color: 'var(--text-muted)' }}>{proj.details.overview}</p>
                                       </div>
                                       <div>
-                                        <span className="text-[10px] text-[#D68B42] uppercase tracking-widest">Key Deliverables</span>
+                                        <span className="text-[10px] text-[var(--accent)] uppercase tracking-widest">Key Deliverables</span>
                                         <ul className="mt-1.5 space-y-1">
                                           {proj.details.deliverables.map((d) => (
                                             <li key={d} className="flex items-start gap-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                                              <span className="w-1 h-1 rounded-full bg-[#D68B42] mt-2 flex-shrink-0" />
+                                              <span className="w-1 h-1 rounded-full bg-[var(--accent)] mt-2 flex-shrink-0" />
                                               {d}
                                             </li>
                                           ))}
@@ -698,19 +698,19 @@ export function About() {
                                       </div>
                                       {proj.details.subProjects && proj.details.subProjects.length > 0 && (
                                         <div>
-                                          <span className="text-[10px] text-[#D68B42] uppercase tracking-widest">Products Designed</span>
+                                          <span className="text-[10px] text-[var(--accent)] uppercase tracking-widest">Products Designed</span>
                                           <div className="mt-2 flex flex-wrap gap-1.5">
                                             {proj.details.subProjects.map((sp) => (
                                               <span key={sp} className="px-2.5 py-1 rounded-full text-xs border"
-                                                style={{ color: 'var(--text-secondary)', background: 'rgba(214,139,66,0.06)', borderColor: 'rgba(214,139,66,0.2)' }}>
+                                                style={{ color: 'var(--text-secondary)', background: 'rgba(99,102,241,0.06)', borderColor: 'rgba(99,102,241,0.2)' }}>
                                                 {sp}
                                               </span>
                                             ))}
                                           </div>
                                         </div>
                                       )}
-                                      <div className="px-3 py-2.5 rounded-lg" style={{ background: 'rgba(214,139,66,0.06)', border: '1px solid rgba(214,139,66,0.15)' }}>
-                                        <span className="text-[10px] text-[#D68B42] uppercase tracking-widest">Impact</span>
+                                      <div className="px-3 py-2.5 rounded-lg" style={{ background: 'rgba(99,102,241,0.06)', border: '1px solid rgba(99,102,241,0.15)' }}>
+                                        <span className="text-[10px] text-[var(--accent)] uppercase tracking-widest">Impact</span>
                                         <p className="text-sm mt-0.5" style={{ lineHeight: 1.6, color: 'var(--text-secondary)' }}>{proj.details.impact}</p>
                                       </div>
                                     </div>
@@ -745,12 +745,12 @@ export function About() {
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <p className="text-sm font-medium" style={{ color: 'var(--text-secondary)' }}>{item.company}</p>
-                            <p className="text-[#D68B42] text-xs mt-0.5">{item.role}</p>
+                            <p className="text-[var(--accent)] text-xs mt-0.5">{item.role}</p>
                             <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{item.location}</p>
                           </div>
                           <div className="text-right flex-shrink-0">
                             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{item.period}</p>
-                            {duration && <p className="text-[#D68B42] text-[10px] mt-0.5">{duration}</p>}
+                            {duration && <p className="text-[var(--accent)] text-[10px] mt-0.5">{duration}</p>}
                           </div>
                         </div>
                       </motion.div>
@@ -768,7 +768,7 @@ export function About() {
         <section id="certifications">
           <div className="mb-12">
             <SectionBadge>Certifications</SectionBadge>
-            <h2 style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)' }}>
+            <h2 style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.5vw, 2.5rem)' }}>
               Credentials &{' '}
               <span className="italic" style={{ color: 'var(--accent-gold)' }}>
                 Recognition
@@ -789,8 +789,8 @@ export function About() {
                   className="relative p-6 rounded-2xl border transition-all duration-300 group flex flex-col"
                   style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(214,139,66,0.35)';
-                    e.currentTarget.style.boxShadow = '0 20px 50px rgba(214,139,66,0.08)';
+                    e.currentTarget.style.borderColor = 'rgba(99,102,241,0.35)';
+                    e.currentTarget.style.boxShadow = '0 20px 50px rgba(99,102,241,0.08)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.borderColor = 'var(--border-dark)';
@@ -799,19 +799,19 @@ export function About() {
                 >
                   {/* Gold top accent line */}
                   <div className="absolute top-0 left-0 right-0 h-0.5 rounded-t-2xl opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: 'linear-gradient(90deg, transparent, #D68B42, transparent)' }} />
+                    style={{ background: 'linear-gradient(90deg, transparent, var(--accent), transparent)' }} />
 
                   {/* Emoji icon only — no badge image in Credentials section (Task 4) */}
                   <div className="text-4xl mb-4">{meta.icon}</div>
 
                   <div className="flex items-start justify-between mb-3">
-                    <span className="px-2 py-0.5 rounded text-xs text-[#D68B42] border"
-                      style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
+                    <span className="px-2 py-0.5 rounded text-xs text-[var(--accent)] border"
+                      style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
                       {cert.year}
                     </span>
                   </div>
                   <h3 className="font-medium mb-1" style={{ color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: 1.4 }}>{cert.title}</h3>
-                  <p className="text-[#D68B42] text-xs mb-3">{cert.issuer}</p>
+                  <p className="text-[var(--accent)] text-xs mb-3">{cert.issuer}</p>
                   <p className="text-xs mb-4 flex-1" style={{ lineHeight: 1.7, color: 'var(--text-muted)' }}>{cert.description}</p>
 
                   {/* Verify Certificate button */}

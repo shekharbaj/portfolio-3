@@ -40,21 +40,33 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
   
-  /* Custom accent color - Deep Navy (#082B45) & Copper Gold (#D68B42) */
-  --accent-gold: #D68B42;
-  --accent-gold-highlight: #E6A664;
-  --accent-gold-soft: #F0CBA4;
-  --accent-gold-muted: #AE5C22;
-  --accent-gold-dark: #8E4818;
-  --cta-bg: #D68B42;
-  --cta-text: #061E31;
+  /* Single disciplined accent — Electric Indigo */
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.35);
+  --accent-glow: rgba(99, 102, 241, 0.18);
 
-  /* Portfolio backgrounds - Deep Navy hierarchy */
-  --bg-primary: #061D2F;
-  --bg-secondary: #082B45;
-  --bg-card: #0B3452;
-  --border-dark: #154569;
-  --border-gold: rgba(214, 139, 66, 0.3);
+  /* Backward-compatible aliases mapped to disciplined accent */
+  --accent-gold: var(--accent);
+  --accent-gold-highlight: var(--accent-hover);
+  --accent-gold-soft: #C7D2FE;
+  --accent-gold-muted: #4338CA;
+  --accent-gold-dark: #3730A3;
+  --cta-bg: #6366F1;
+  --cta-text: #FFFFFF;
+
+  /* Typography tokens */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Portfolio backgrounds — Refined Dark Mode (#0B0D11) */
+  --bg-primary: #0B0D11;
+  --bg-secondary: #12151C;
+  --bg-card: #12151C;
+  --border-dark: #1F2430;
+  --border-gold: rgba(99, 102, 241, 0.3);
 }
 
 .dark {
@@ -93,17 +105,22 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: oklch(0.439 0 0);
 
-  /* Dark mode custom portfolio colors - Deep Navy (#082B45) */
-  --bg-primary: #061D2F;
-  --bg-secondary: #082B45;
-  --bg-card: #0B3452;
-  --border-dark: #154569;
-  --text-primary: #F6F8FA;
-  --text-secondary: #D4DEE7;
-  --text-muted: #93A8BA;
-  --text-dark: #637D93;
-  --cta-bg: #D68B42;
-  --cta-text: #061D2F;
+  /* Refined Dark Mode */
+  --bg-primary: #0B0D11;
+  --bg-secondary: #12151C;
+  --bg-card: #12151C;
+  --border-dark: #1F2430;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-dark: #64748B;
+  --accent: #6366F1;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.35);
+  --accent-glow: rgba(99, 102, 241, 0.18);
+  --cta-bg: #6366F1;
+  --cta-text: #FFFFFF;
 }
 
 .light {
@@ -142,24 +159,29 @@
   --sidebar-border: oklch(0.885 0 0);
   --sidebar-ring: oklch(0.735 0 0);
 
-  /* Light mode custom portfolio colors - Crisp off-white + Deep Navy ink */
-  --bg-primary: #F7F8FA;
+  /* Crisp Light Mode (#FAFAFA) */
+  --bg-primary: #FAFAFA;
   --bg-secondary: #FFFFFF;
   --bg-card: #FFFFFF;
-  --border-dark: #DCE2E8;
-  --text-primary: #082B45;
-  --text-secondary: #1B3D57;
-  --text-muted: #4C677D;
-  --text-dark: #7B92A6;
-  --cta-bg: #082B45;
+  --border-dark: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-dark: #475569;
+  --cta-bg: #4F46E5;
   --cta-text: #FFFFFF;
 
-  /* Copper Gold accents for light mode */
-  --accent-gold: #D68B42;
-  --accent-gold-highlight: #E6A664;
-  --accent-gold-soft: #F0CBA4;
-  --accent-gold-muted: #AE5C22;
-  --accent-gold-dark: #8E4818;
+  /* Indigo tuned for WCAG AA contrast on light surfaces */
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent-border: rgba(79, 70, 229, 0.28);
+  --accent-glow: rgba(79, 70, 229, 0.12);
+  --accent-gold: var(--accent);
+  --accent-gold-highlight: var(--accent-hover);
+  --accent-gold-soft: #C7D2FE;
+  --accent-gold-muted: #3730A3;
+  --accent-gold-dark: #312E81;
 }
 
 @theme inline {

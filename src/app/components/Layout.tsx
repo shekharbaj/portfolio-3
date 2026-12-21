@@ -12,23 +12,32 @@ export function Layout() {
   }, [pathname]);
 
   useEffect(() => {
-    document.title = 'Bimlendu Shekhar Bajpayee — Senior UX & Product Designer | HFI CUA™';
-    document.body.style.fontFamily = '"DM Sans", "Inter", -apple-system, sans-serif';
+    document.title = 'Bimlendu Shekhar Bajpayee — Senior Lead UX Designer | AI & Design Systems';
+    document.body.style.fontFamily = 'var(--font-sans)';
     document.documentElement.style.scrollBehavior = 'smooth';
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip antialiased transition-colors duration-300" style={{ background: 'var(--bg-primary)', color: 'var(--text-primary)', fontFamily: '"DM Sans", "Inter", sans-serif' }}>
-      {/* Background decorative orbs */}
+    <div
+      className="min-h-screen overflow-x-clip antialiased transition-colors duration-300"
+      style={{
+        background: 'var(--bg-primary)',
+        color: 'var(--text-primary)',
+        fontFamily: 'var(--font-sans)',
+      }}
+    >
+      {/* Subtle precision ambient grid */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] rounded-full blur-[150px]" style={{ background: 'var(--accent-gold)', opacity: 0.04 }} />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] rounded-full blur-[150px]" style={{ background: 'var(--accent-gold-highlight)', opacity: 0.03 }} />
-        {/* Subtle grid pattern */}
         <div
-          className="absolute inset-0 dark:opacity-[0.025] light:opacity-[0.015]"
+          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full blur-[160px]"
+          style={{ background: 'var(--accent)', opacity: 0.08 }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.03]"
           style={{
-            backgroundImage: 'linear-gradient(var(--accent-gold) 1px, transparent 1px), linear-gradient(90deg, var(--accent-gold) 1px, transparent 1px)',
-            backgroundSize: '80px 80px',
+            backgroundImage:
+              'linear-gradient(var(--text-muted) 1px, transparent 1px), linear-gradient(90deg, var(--text-muted) 1px, transparent 1px)',
+            backgroundSize: '72px 72px',
           }}
         />
       </div>

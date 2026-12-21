@@ -5,10 +5,10 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
     <div
       className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full border mb-4"
-      style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+      style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
     >
-      <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-      <span className="text-xs text-[#D68B42] tracking-wider uppercase">{children}</span>
+      <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+      <span className="text-xs text-[var(--accent)] tracking-wider uppercase">{children}</span>
     </div>
   );
 }
@@ -46,7 +46,7 @@ export function TogetherCaseStudy() {
       {/* The Problem */}
       <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
         <SectionEyebrow>The Problem</SectionEyebrow>
-        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
           Closing the Gap Between Event Curation and Mobile Discovery
         </h3>
         <p className="text-[var(--text-secondary)] mb-5" style={{ lineHeight: 1.85 }}>
@@ -62,7 +62,7 @@ export function TogetherCaseStudy() {
             'Inconsistent visual language between desktop curator tools and mobile apps',
           ].map((pt) => (
             <div key={pt} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-muted)' }}>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D68B42] mt-2 shrink-0" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 shrink-0" />
               <span>{pt}</span>
             </div>
           ))}
@@ -75,10 +75,10 @@ export function TogetherCaseStudy() {
         <div className="p-7 rounded-2xl border space-y-4" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
           <SectionEyebrow>Primary Persona</SectionEyebrow>
           <div>
-            <h4 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.35rem', color: 'var(--text-primary)' }}>
+            <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', color: 'var(--text-primary)' }}>
               Sarah Thompson · 48
             </h4>
-            <p className="text-xs text-[#D68B42] mt-0.5">Art Collector &amp; Investor · London, UK · MA Art History &amp; Finance</p>
+            <p className="text-xs text-[var(--accent)] mt-0.5">Art Collector &amp; Investor · London, UK · MA Art History &amp; Finance</p>
           </div>
           <p className="text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.75 }}>
             Seeks seamless integration between digital discovery and physical gallery visits. Wants to filter ongoing
@@ -143,8 +143,8 @@ export function TogetherCaseStudy() {
       {/* Solution: Desktop Curation + Mobile Discovery */}
       <div className="grid md:grid-cols-2 gap-6">
         <div className="p-7 rounded-2xl border space-y-3" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-          <span className="text-xs uppercase tracking-widest text-[#D68B42]">Web Application</span>
-          <h4 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem', color: 'var(--text-primary)' }}>
+          <span className="text-xs uppercase tracking-widest text-[var(--accent)]">Web Application</span>
+          <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: 'var(--text-primary)' }}>
             Curator &amp; Gallery Management
           </h4>
           <p className="text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.75 }}>
@@ -155,8 +155,8 @@ export function TogetherCaseStudy() {
           </p>
         </div>
         <div className="p-7 rounded-2xl border space-y-3" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-          <span className="text-xs uppercase tracking-widest text-[#D68B42]">Mobile App (iOS &amp; Android)</span>
-          <h4 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem', color: 'var(--text-primary)' }}>
+          <span className="text-xs uppercase tracking-widest text-[var(--accent)]">Mobile App (iOS &amp; Android)</span>
+          <h4 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: 'var(--text-primary)' }}>
             Discovery &amp; In-Gallery QR Experience
           </h4>
           <p className="text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.75 }}>
@@ -180,7 +180,7 @@ export function BritishAirwaysCaseStudy() {
     >
       <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
         <SectionEyebrow>The Context</SectionEyebrow>
-        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
           Reducing Mobile Booking &amp; Sign-In Friction
         </h3>
         <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -206,7 +206,7 @@ export function BritishAirwaysCaseStudy() {
           },
         ].map((item) => (
           <div key={item.title} className="p-6 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-            <h4 className="text-sm font-medium text-[#D68B42] mb-2">{item.title}</h4>
+            <h4 className="text-sm font-medium text-[var(--accent)] mb-2">{item.title}</h4>
             <p className="text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.75 }}>
               {item.desc}
             </p>
@@ -227,7 +227,7 @@ export function LidlKauflandCaseStudy() {
     >
       <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
         <SectionEyebrow>The Challenge</SectionEyebrow>
-        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
           One Everyday Companion Across Two Retail Banners
         </h3>
         <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -253,7 +253,7 @@ export function LidlKauflandCaseStudy() {
           },
         ].map((item) => (
           <div key={item.title} className="p-6 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-            <h4 className="text-sm font-medium text-[#D68B42] mb-2">{item.title}</h4>
+            <h4 className="text-sm font-medium text-[var(--accent)] mb-2">{item.title}</h4>
             <p className="text-sm" style={{ color: 'var(--text-secondary)', lineHeight: 1.75 }}>
               {item.desc}
             </p>
@@ -274,7 +274,7 @@ export function ADAZCaseStudy() {
     >
       <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
         <SectionEyebrow>Information Architecture &amp; Web UX</SectionEyebrow>
-        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
           Structuring Multi-Audience Journeys Before Visual Polish
         </h3>
         <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -320,7 +320,7 @@ export function NearWalletCaseStudy() {
       {/* Problem Statement */}
       <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
         <SectionEyebrow>Problem Statement</SectionEyebrow>
-        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+        <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
           Making Decentralized Wallet UX Simple Yet Powerful
         </h3>
         <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -338,10 +338,10 @@ export function NearWalletCaseStudy() {
             Aligned early with stakeholders to avoid late-stage surprises around product direction:
           </p>
           <ul className="space-y-2.5 text-xs" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
-            <li><strong className="text-[#D68B42]">Q1.</strong> What are the goals, values, and vision for this wallet?</li>
-            <li><strong className="text-[#D68B42]">Q2.</strong> Who are NEAR Wallet’s direct competitors?</li>
-            <li><strong className="text-[#D68B42]">Q3.</strong> What are the core USPs (human-readable .near IDs, staking)?</li>
-            <li><strong className="text-[#D68B42]">Q4.</strong> Who are the primary users and how does the wallet help them?</li>
+            <li><strong className="text-[var(--accent)]">Q1.</strong> What are the goals, values, and vision for this wallet?</li>
+            <li><strong className="text-[var(--accent)]">Q2.</strong> Who are NEAR Wallet’s direct competitors?</li>
+            <li><strong className="text-[var(--accent)]">Q3.</strong> What are the core USPs (human-readable .near IDs, staking)?</li>
+            <li><strong className="text-[var(--accent)]">Q4.</strong> Who are the primary users and how does the wallet help them?</li>
           </ul>
         </div>
 
@@ -352,7 +352,7 @@ export function NearWalletCaseStudy() {
           </p>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-              <p className="text-[10px] uppercase tracking-wider text-[#D68B42] mb-1">High Features · Low UX</p>
+              <p className="text-[10px] uppercase tracking-wider text-[var(--accent)] mb-1">High Features · Low UX</p>
               <p className="font-medium" style={{ color: 'var(--text-primary)' }}>Coinbase</p>
             </div>
             <div className="p-3.5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -382,7 +382,7 @@ export function NearWalletCaseStudy() {
             { title: 'Wallet & Storage Breakdown', desc: 'Transparent available balance vs. storage & transaction reserves.' },
           ].map((s) => (
             <div key={s.title} className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-              <h4 className="text-sm font-medium text-[#D68B42] mb-1.5">{s.title}</h4>
+              <h4 className="text-sm font-medium text-[var(--accent)] mb-1.5">{s.title}</h4>
               <p className="text-xs" style={{ color: 'var(--text-muted)', lineHeight: 1.65 }}>
                 {s.desc}
               </p>

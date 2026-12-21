@@ -10,9 +10,9 @@ function NotFound() {
   return (
     <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg-primary)' }}>
       <div className="text-center">
-        <h1 className="text-6xl font-bold text-[#D68B42] mb-4">404</h1>
+        <h1 className="text-6xl font-bold mb-4" style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)' }}>404</h1>
         <p className="mb-8" style={{ color: 'var(--text-muted)' }}>Page not found</p>
-        <a href="/" className="px-6 py-3 bg-gradient-to-r from-[#D68B42] to-[#E6A664] text-black rounded-lg font-medium">
+        <a href="/" className="px-6 py-3 rounded-lg font-medium" style={{ background: 'var(--cta-bg)', color: 'var(--cta-text)' }}>
           Go Home
         </a>
       </div>

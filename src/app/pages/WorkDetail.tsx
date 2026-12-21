@@ -43,7 +43,7 @@ export function WorkDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: 'var(--bg-primary)' }}>
         <div className="text-center">
-          <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '3rem', color: 'var(--accent-gold)' }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--accent-gold)' }}>
             Project Not Found
           </h1>
           <p className="mt-4 mb-8" style={{ color: 'var(--text-muted)' }}>This project doesn't exist or has been removed.</p>
@@ -75,7 +75,7 @@ export function WorkDetail() {
         >
           <Link
             to="/work"
-            className="inline-flex items-center space-x-2 text-[var(--text-muted)] hover:text-[#D68B42] transition-colors"
+            className="inline-flex items-center space-x-2 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="text-sm">Back to Work</span>
@@ -110,8 +110,8 @@ export function WorkDetail() {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 text-xs rounded-full border text-[#D68B42]"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                className="px-3 py-1 text-xs rounded-full border text-[var(--accent)]"
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
                 {tag}
               </span>
@@ -119,7 +119,7 @@ export function WorkDetail() {
           </div>
 
           <h1
-            className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', lineHeight: 1.2 }}
+            className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', lineHeight: 1.2 }}
           >
             {project.title}
           </h1>
@@ -128,25 +128,33 @@ export function WorkDetail() {
           </p>
         </motion.div>
 
-        {/* Meta strip */}
+        {/* Context & Constraints Metadata Grid */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-12 p-6 rounded-2xl border"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12 p-6 rounded-2xl border"
           style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
         >
           <div>
-            <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--text-dark)' }}>Role</p>
+            <p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Role</p>
             <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{project.role}</p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--text-dark)' }}>Tools</p>
-            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{project.tools}</p>
+            <p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Tools &amp; Stack</p>
+            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+              {project.categories.includes('AI') ? `${project.tools}, Cursor, MCP` : project.tools}
+            </p>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-widest mb-1" style={{ color: 'var(--text-dark)' }}>Category</p>
-            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{project.categories.join(', ')}</p>
+            <p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Domain</p>
+            <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{project.categories.join(' · ')}</p>
+          </div>
+          <div>
+            <p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>Scope</p>
+            <p className="text-sm font-medium" style={{ color: 'var(--accent)' }}>
+              {project.categories.includes('AI') ? 'Non-Deterministic UX · Systems' : 'End-to-End Product UX'}
+            </p>
           </div>
         </motion.div>
 
@@ -159,10 +167,10 @@ export function WorkDetail() {
         >
           <div
             className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-            style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+            style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
           >
-            <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-            <span className="text-xs text-[#D68B42] tracking-wider uppercase">Project Overview</span>
+            <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+            <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Project Overview</span>
           </div>
           <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.9, fontSize: '1rem' }}>
             {project.overview}
@@ -178,9 +186,9 @@ export function WorkDetail() {
             className="mb-14"
           >
             <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-6"
-              style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-              <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-              <span className="text-xs text-[#D68B42] tracking-wider uppercase">Process & Visuals</span>
+              style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+              <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+              <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Process & Visuals</span>
             </div>
             <div className={`grid gap-4 ${visuals.length === 1 ? 'grid-cols-1' : visuals.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
               {visuals.map((visual, vi) => (
@@ -190,9 +198,9 @@ export function WorkDetail() {
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.45 + vi * 0.08 }}
-                  className="group relative rounded-xl overflow-hidden border text-left w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D68B42]"
+                  className="group relative rounded-xl overflow-hidden border text-left w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   style={{ borderColor: 'var(--border-dark)', background: 'var(--bg-secondary)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.45)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.45)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
@@ -205,7 +213,7 @@ export function WorkDetail() {
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                       style={{ background: 'rgba(0,0,0,0.45)' }}>
                       <div className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium text-white"
-                        style={{ background: 'rgba(214,139,66,0.85)', backdropFilter: 'blur(8px)' }}>
+                        style={{ background: 'rgba(99,102,241,0.85)', backdropFilter: 'blur(8px)' }}>
                         <ZoomIn className="w-4 h-4" />
                         <span>View</span>
                       </div>
@@ -313,13 +321,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Problem</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Problem</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Web3 Onboarding Is Broken
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -335,15 +343,15 @@ export function WorkDetail() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>68%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>68%</div>
                       <p className="text-[var(--text-muted)] text-xs">Drop-off during onboarding</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>42%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>42%</div>
                       <p className="text-[var(--text-muted)] text-xs">Support tickets about security</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Low</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Low</div>
                       <p className="text-[var(--text-muted)] text-xs">User confidence & trust scores</p>
                     </div>
                   </div>
@@ -355,18 +363,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Human-First Web3 UX Design
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I redesigned the NEAR Wallet to speak <strong className="text-[#D68B42]">human language</strong>, not crypto jargon. Complex
+                    I redesigned the NEAR Wallet to speak <strong className="text-[var(--accent)]">human language</strong>, not crypto jargon. Complex
                     blockchain concepts were translated into familiar mental models: "accounts" instead of "addresses," "approve
                     transaction" instead of "sign message," and visual progress indicators for every blockchain operation.
                   </p>
@@ -380,7 +388,7 @@ export function WorkDetail() {
                         Step-by-step wallet creation with plain-language explanations, skippable advanced options, and
                         educational tooltips just-in-time.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↓ 68% to 12% drop-off rate</span>
+                      <span className="text-xs text-[var(--accent)]">↓ 68% to 12% drop-off rate</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -391,7 +399,7 @@ export function WorkDetail() {
                         Transaction previews show exactly what will happen before signing, with clear warnings for risky
                         operations and gas fee breakdowns.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↑ 87% confidence score</span>
+                      <span className="text-xs text-[var(--accent)]">↑ 87% confidence score</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -402,7 +410,7 @@ export function WorkDetail() {
                         Built a comprehensive component library ensuring consistency across wallet features, dApps, and
                         blockchain explorers.
                       </p>
-                      <span className="text-xs text-[#D68B42]">50+ reusable components</span>
+                      <span className="text-xs text-[var(--accent)]">50+ reusable components</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -413,7 +421,7 @@ export function WorkDetail() {
                         Advanced features (validators, staking, access keys) are hidden by default but discoverable when
                         users need them.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Clean, uncluttered UX</span>
+                      <span className="text-xs text-[var(--accent)]">Clean, uncluttered UX</span>
                     </div>
                   </div>
                 </div>
@@ -424,10 +432,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">User Personas</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">User Personas</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 {[
@@ -446,17 +454,17 @@ export function WorkDetail() {
                       {persona.desc}
                     </p>
                     <div className="mb-4">
-                      <p className="text-[#D68B42] text-xs uppercase tracking-wider mb-2">Needs</p>
+                      <p className="text-[var(--accent)] text-xs uppercase tracking-wider mb-2">Needs</p>
                       <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                         {persona.needs}
                       </p>
                     </div>
                     <div className="pt-4 border-t" style={{ borderColor: 'var(--border-dark)' }}>
-                      <p className="text-[#D68B42] text-xs uppercase tracking-wider mb-2">Pain Points</p>
+                      <p className="text-[var(--accent)] text-xs uppercase tracking-wider mb-2">Pain Points</p>
                       <ul className="space-y-1">
                         {persona.painPoints.map((point) => (
                           <li key={point} className="text-[var(--text-muted)] text-xs flex items-start gap-2">
-                            <span className="text-[#D68B42] shrink-0">•</span>
+                            <span className="text-[var(--accent)] shrink-0">•</span>
                             <span>{point}</span>
                           </li>
                         ))}
@@ -471,17 +479,17 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
                   { phase: 'Discover', icon: '🔍', desc: 'User interviews, competitive analysis, heuristic evaluation' }, { phase: 'Define', icon: '🎯', desc: 'Personas, journey maps, problem prioritization' }, { phase: 'Ideate', icon: '💡', desc: 'Design studio, sketches, information architecture' }, { phase: 'Prototype', icon: '🎨', desc: 'Wireframes, visual design, interactive prototypes' }, { phase: 'Validate', icon: '✅', desc: 'Usability testing, iteration, design system handoff' }, ].map((p) => (
                   <div key={p.phase} className="p-6 rounded-2xl border text-center" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>{p.desc}</p>
                   </div>
                 ))}
@@ -492,10 +500,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -515,13 +523,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">User Flow Example</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">User Flow Example</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
                   Sending NEAR Tokens (Simplified Flow)
                 </h3>
                 <p className="text-[var(--text-secondary)] mb-6" style={{ lineHeight: 1.85 }}>
@@ -534,13 +542,13 @@ export function WorkDetail() {
                       <div className="text-center min-w-[140px]">
                         <div
                           className="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"
-                          style={{ background: 'linear-gradient(135deg, rgba(214,139,66,0.2), rgba(214,139,66,0.1))', border: '2px solid rgba(214,139,66,0.4)' }}
+                          style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.1))', border: '2px solid rgba(99,102,241,0.4)' }}
                         >
-                          <span className="text-[#D68B42] font-medium">{i + 1}</span>
+                          <span className="text-[var(--accent)] font-medium">{i + 1}</span>
                         </div>
                         <p className="text-[var(--text-secondary)] text-xs">{step}</p>
                       </div>
-                      {i < 3 && <div className="w-8 h-0.5 bg-gradient-to-r from-[#D68B42] to-transparent" />}
+                      {i < 3 && <div className="w-8 h-0.5 bg-gradient-to-r from-[var(--accent)] to-transparent" />}
                     </div>
                   ))}
                 </div>
@@ -551,28 +559,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>83%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>83%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Improved Onboarding Completion</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Drop-off rate decreased from 68% to 12% with the simplified wallet creation flow.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>35%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>35%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Fewer Support Tickets</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Reduced security and transaction-related support tickets through better UX education.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>4.6/5</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>4.6/5</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Satisfaction Score</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Trust and confidence metrics improved significantly with transparent transaction flows.
@@ -595,14 +603,14 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">My Role</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">My Role</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem' }}>
+                  <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
                     UX Designer
                   </h3>
                   <p className="text-[var(--text-secondary)] mb-4" style={{ lineHeight: 1.8 }}>
@@ -610,29 +618,29 @@ export function WorkDetail() {
                     workflows for publishers and advertisers.
                   </p>
                   <div className="flex items-center gap-2 text-[var(--text-muted)] text-xs">
-                    <span className="w-2 h-2 rounded-full bg-[#D68B42]" />
+                    <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
                     <span>Solo designer on cross-functional team</span>
                   </div>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem' }}>
+                  <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
                     My Responsibilities
                   </h3>
                   <ul className="space-y-2 text-[var(--text-secondary)] text-sm">
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">•</span>
+                      <span className="text-[var(--accent)] shrink-0">•</span>
                       <span>User research & stakeholder interviews</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">•</span>
+                      <span className="text-[var(--accent)] shrink-0">•</span>
                       <span>Information architecture & user flows</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">•</span>
+                      <span className="text-[var(--accent)] shrink-0">•</span>
                       <span>Wireframing & high-fidelity design</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">•</span>
+                      <span className="text-[var(--accent)] shrink-0">•</span>
                       <span>Usability testing & iteration</span>
                     </li>
                   </ul>
@@ -644,13 +652,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Problem</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Problem</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   AdTech Complexity Blocking Publisher Revenue Growth
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -666,15 +674,15 @@ export function WorkDetail() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>60%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>60%</div>
                       <p className="text-[var(--text-muted)] text-xs">Reduced learning curve</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>35%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>35%</div>
                       <p className="text-[var(--text-muted)] text-xs">Fewer support tickets</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>2wks</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>2wks</div>
                       <p className="text-[var(--text-muted)] text-xs">Average setup time (before)</p>
                     </div>
                   </div>
@@ -686,20 +694,20 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Progressive Disclosure & Intelligent Defaults
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I redesigned the platform around three core principles: <strong className="text-[#D68B42]">progressive disclosure</strong> to
-                    hide complexity until needed, <strong className="text-[#D68B42]">intelligent defaults</strong> to reduce setup friction, and
-                    <strong className="text-[#D68B42]"> guided workflows</strong> to walk users through complex operations step-by-step.
+                    I redesigned the platform around three core principles: <strong className="text-[var(--accent)]">progressive disclosure</strong> to
+                    hide complexity until needed, <strong className="text-[var(--accent)]">intelligent defaults</strong> to reduce setup friction, and
+                    <strong className="text-[var(--accent)]"> guided workflows</strong> to walk users through complex operations step-by-step.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -748,17 +756,17 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
                   { phase: 'Research', icon: '🔍', desc: 'Publisher interviews, analytics audit, competitive benchmarking' }, { phase: 'Synthesize', icon: '🧩', desc: 'Affinity mapping, journey maps, key insights' }, { phase: 'Information Architecture', icon: '🗂️', desc: 'Card sorting, site maps, user flows' }, { phase: 'Design', icon: '✏️', desc: 'Lo-fi wireframes, hi-fi mockups, style guide' }, { phase: 'Validate', icon: '✅', desc: 'Usability tests, feedback iterations, handoff' }, ].map((p) => (
                   <div key={p.phase} className="p-6 rounded-2xl border text-center" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>{p.desc}</p>
                   </div>
                 ))}
@@ -769,13 +777,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Information Architecture</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Information Architecture</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
                   Streamlined Campaign Setup Flow
                 </h3>
                 <p className="text-[var(--text-secondary)] mb-6" style={{ lineHeight: 1.85 }}>
@@ -788,13 +796,13 @@ export function WorkDetail() {
                       <div className="text-center min-w-[140px]">
                         <div
                           className="w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-2"
-                          style={{ background: 'linear-gradient(135deg, rgba(214,139,66,0.2), rgba(214,139,66,0.1))', border: '2px solid rgba(214,139,66,0.4)' }}
+                          style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.1))', border: '2px solid rgba(99,102,241,0.4)' }}
                         >
-                          <span className="text-[#D68B42] font-medium">{i + 1}</span>
+                          <span className="text-[var(--accent)] font-medium">{i + 1}</span>
                         </div>
                         <p className="text-[var(--text-secondary)] text-xs">{step}</p>
                       </div>
-                      {i < 4 && <div className="w-8 h-0.5 bg-gradient-to-r from-[#D68B42] to-transparent" />}
+                      {i < 4 && <div className="w-8 h-0.5 bg-gradient-to-r from-[var(--accent)] to-transparent" />}
                     </div>
                   ))}
                 </div>
@@ -805,10 +813,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -828,28 +836,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>60%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>60%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Reduced Learning Curve</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Publishers now master the platform in days instead of weeks, with significantly less training required.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>85%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>85%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Faster Campaign Setup</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     New campaigns go live in under 15 minutes compared to 2+ hours with the legacy interface.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>35%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>35%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Fewer Support Tickets</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Intuitive UX and contextual help reduced dependency on customer support teams.
@@ -872,13 +880,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Problem Statement</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Problem Statement</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Complex Enterprise Workflows Creating Operational Bottlenecks
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -893,15 +901,15 @@ export function WorkDetail() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>40%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>40%</div>
                       <p className="text-[var(--text-muted)] text-xs">Time wasted on manual tasks</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>3-4wks</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>3-4wks</div>
                       <p className="text-[var(--text-muted)] text-xs">Average onboarding time</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>5+</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>5+</div>
                       <p className="text-[var(--text-muted)] text-xs">Tools required per workflow</p>
                     </div>
                   </div>
@@ -913,10 +921,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Project Goals</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Project Goals</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -937,10 +945,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">User Pain Points</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">User Pain Points</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 {[
@@ -969,24 +977,24 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="relative">
-                <div className="absolute left-6 top-8 bottom-8 w-0.5 hidden md:block" style={{ background: 'linear-gradient(to bottom, rgba(214,139,66,0.3), rgba(214,139,66,0))' }} />
+                <div className="absolute left-6 top-8 bottom-8 w-0.5 hidden md:block" style={{ background: 'linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0))' }} />
                 <div className="space-y-4">
                   {[
                     { phase: 'Research', icon: '🔍', desc: 'Stakeholder interviews, user shadowing, competitive analysis', deliverables: ['User interviews (n=15)', 'Competitive audit', 'Journey maps'] }, { phase: 'Define', icon: '🎯', desc: 'Synthesize findings, define personas, map pain points', deliverables: ['User personas', 'Problem statements', 'Success metrics'] }, { phase: 'Ideate', icon: '💡', desc: 'Workshops, sketching, information architecture', deliverables: ['IA diagrams', 'User flows', 'Low-fi wireframes'] }, { phase: 'Design', icon: '✏️', desc: 'High-fidelity mockups, design system, prototyping', deliverables: ['Hi-fi screens', 'Component library', 'Interactive prototype'] }, { phase: 'Test & Iterate', icon: '🧪', desc: 'Usability testing, A/B tests, refinement', deliverables: ['Test reports', 'Iteration logs', 'Final handoff'] }, ].map((p) => (
                     <div key={p.phase} className="relative flex gap-4 p-6 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <span className="text-4xl shrink-0 w-14 h-14 flex items-center justify-center z-10">{p.icon}</span>
                       <div className="flex-1">
-                        <h4 className="text-[#D68B42] mb-2 font-medium" style={{ fontSize: '1.1rem' }}>{p.phase}</h4>
+                        <h4 className="text-[var(--accent)] mb-2 font-medium" style={{ fontSize: '1.1rem' }}>{p.phase}</h4>
                         <p className="text-[var(--text-secondary)] text-sm mb-3" style={{ lineHeight: 1.7 }}>{p.desc}</p>
                         <div className="flex flex-wrap gap-2">
                           {p.deliverables.map((d) => (
-                            <span key={d} className="px-2 py-1 text-xs rounded-md" style={{ background: 'rgba(214,139,66,0.08)', color: '#888888' }}>
+                            <span key={d} className="px-2 py-1 text-xs rounded-md" style={{ background: 'rgba(99,102,241,0.08)', color: '#888888' }}>
                               {d}
                             </span>
                           ))}
@@ -1002,10 +1010,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -1025,28 +1033,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>40%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>40%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Faster Task Completion</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Users complete key workflows in less than half the time compared to the legacy system.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>75%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>75%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Reduced Onboarding Time</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     New users become productive within 3-5 days instead of 3-4 weeks.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>92%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>92%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Post-launch surveys show significant improvement in user satisfaction and confidence.
@@ -1075,13 +1083,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Problem</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Problem</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Traditional Museum Guides Are Failing Modern Audiences
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -1097,15 +1105,15 @@ export function WorkDetail() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>60%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>60%</div>
                       <p className="text-[var(--text-muted)] text-xs">Visitors skip audio guides entirely</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>$15K+</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>$15K+</div>
                       <p className="text-[var(--text-muted)] text-xs">Average cost per exhibition guide</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>3-6mo</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>3-6mo</div>
                       <p className="text-[var(--text-muted)] text-xs">Production time for content</p>
                     </div>
                   </div>
@@ -1117,15 +1125,15 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution: Dual AI Ecosystem</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution: Dual AI Ecosystem</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <span className="text-xs text-[#D68B42] tracking-widest uppercase font-medium mb-3 inline-block">B2B Platform</span>
-                  <h4 className="mt-2 mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.4rem' }}>
+                <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <span className="text-xs text-[var(--accent)] tracking-widest uppercase font-medium mb-3 inline-block">B2B Platform</span>
+                  <h4 className="mt-2 mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.4rem' }}>
                     For the Curator
                   </h4>
                   <p className="text-[var(--text-secondary)] mb-6" style={{ lineHeight: 1.8 }}>
@@ -1134,26 +1142,26 @@ export function WorkDetail() {
                   </p>
                   <ul className="space-y-3 text-[var(--text-muted)] text-sm">
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Upload PDFs or text documentation</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>AI generates persona-specific narratives</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Review, edit, and approve content</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Auto-generate social media posts</span>
                     </li>
                   </ul>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <span className="text-xs text-[#D68B42] tracking-widest uppercase font-medium mb-3 inline-block">B2C Mobile App</span>
-                  <h4 className="mt-2 mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.4rem' }}>
+                <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <span className="text-xs text-[var(--accent)] tracking-widest uppercase font-medium mb-3 inline-block">B2C Mobile App</span>
+                  <h4 className="mt-2 mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.4rem' }}>
                     For the Visitor
                   </h4>
                   <p className="text-[var(--text-secondary)] mb-6" style={{ lineHeight: 1.8 }}>
@@ -1162,19 +1170,19 @@ export function WorkDetail() {
                   </p>
                   <ul className="space-y-3 text-[var(--text-muted)] text-sm">
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Image recognition for artwork detection</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Persona-based audio storytelling</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Personalized by age and knowledge level</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-[#D68B42] shrink-0">✓</span>
+                      <span className="text-[var(--accent)] shrink-0">✓</span>
                       <span>Multilingual support (including Chinese)</span>
                     </li>
                   </ul>
@@ -1186,13 +1194,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">User Personas</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">User Personas</span>
               </div>
               <div className="p-8 rounded-2xl border mb-6" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.3rem' }}>
+                <h3 className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.3rem' }}>
                   Five Empirically-Derived Visitor Personas
                 </h3>
                 <p className="text-[var(--text-secondary)] mb-6" style={{ lineHeight: 1.85 }}>
@@ -1207,7 +1215,7 @@ export function WorkDetail() {
                     name: 'The Student', age: '13-22 years', color: '#4A90E2', icon: '🎓', desc: 'Students and young adults seeking educational depth with contemporary relevance.', traits: ['Learning-focused', 'Connects to modern culture', 'Analytical mindset'], needs: 'Historical context, symbolism analysis, cultural connections', }, {
                     name: 'The Enthusiast', age: '25-45 years', color: '#E24A90', icon: '🎨', desc: 'Art lovers who appreciate detailed analysis and artist background stories.', traits: ['Deep appreciation', 'Technical interest', 'Context-driven'], needs: 'Artist biography, technique details, art movement context', }, {
                     name: 'The Tourist', age: '30-60 years', color: '#90E24A', icon: '📸', desc: 'Casual visitors seeking highlights and memorable takeaways without overwhelming detail.', traits: ['Time-limited', 'Highlight-focused', 'Social sharing'], needs: 'Key facts, interesting anecdotes, photo opportunities', }, {
-                    name: 'The Scholar', age: '40-70 years', color: '#D68B42', icon: '📚', desc: 'Academics and experts seeking comprehensive iconological analysis and scholarly depth.', traits: ['Research-oriented', 'Critical analysis', 'Comparative study'], needs: 'Scholarly references, comparative analysis, deep symbolism', }, ].map((persona) => (
+                    name: 'The Scholar', age: '40-70 years', color: 'var(--accent)', icon: '📚', desc: 'Academics and experts seeking comprehensive iconological analysis and scholarly depth.', traits: ['Research-oriented', 'Critical analysis', 'Comparative study'], needs: 'Scholarly references, comparative analysis, deep symbolism', }, ].map((persona) => (
                   <div
                     key={persona.name}
                     className="p-6 rounded-2xl border"
@@ -1226,18 +1234,18 @@ export function WorkDetail() {
                       {persona.desc}
                     </p>
                     <div className="mb-4">
-                      <p className="text-[#D68B42] text-xs uppercase tracking-wider mb-2">Key Traits</p>
+                      <p className="text-[var(--accent)] text-xs uppercase tracking-wider mb-2">Key Traits</p>
                       <ul className="space-y-1">
                         {persona.traits.map((trait) => (
                           <li key={trait} className="text-[var(--text-muted)] text-xs flex items-start gap-2">
-                            <span className="text-[#D68B42] shrink-0">•</span>
+                            <span className="text-[var(--accent)] shrink-0">•</span>
                             <span>{trait}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                     <div className="pt-4 border-t" style={{ borderColor: 'var(--border-dark)' }}>
-                      <p className="text-[#D68B42] text-xs uppercase tracking-wider mb-1">Content Needs</p>
+                      <p className="text-[var(--accent)] text-xs uppercase tracking-wider mb-1">Content Needs</p>
                       <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                         {persona.needs}
                       </p>
@@ -1251,10 +1259,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {[
@@ -1286,7 +1294,7 @@ export function WorkDetail() {
                         <span
                           key={benefit}
                           className="px-2 py-1 text-xs rounded-md"
-                          style={{ background: 'rgba(214,139,66,0.1)', color: '#D68B42' }}
+                          style={{ background: 'rgba(99,102,241,0.1)', color: 'var(--accent)' }}
                         >
                           {benefit}
                         </span>
@@ -1301,16 +1309,16 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Curator Pilot Workflow</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Curator Pilot Workflow</span>
               </div>
               <div className="relative">
                 {/* Connection line */}
                 <div
                   className="absolute left-6 top-8 bottom-8 w-0.5 hidden sm:block"
-                  style={{ background: 'linear-gradient(to bottom, rgba(214,139,66,0.3), rgba(214,139,66,0))' }}
+                  style={{ background: 'linear-gradient(to bottom, rgba(99,102,241,0.3), rgba(99,102,241,0))' }}
                 />
                 <div className="space-y-4">
                   {[
@@ -1328,7 +1336,7 @@ export function WorkDetail() {
                       <span
                         className="text-sm font-medium shrink-0 w-12 h-12 rounded-full flex items-center justify-center z-10"
                         style={{
-                          background: 'linear-gradient(135deg, rgba(214,139,66,0.2), rgba(214,139,66,0.1))', color: '#D68B42', border: '2px solid rgba(214,139,66,0.4)', }}
+                          background: 'linear-gradient(135deg, rgba(99,102,241,0.2), rgba(99,102,241,0.1))', color: 'var(--accent)', border: '2px solid rgba(99,102,241,0.4)', }}
                       >
                         {w.step}
                       </span>
@@ -1344,7 +1352,7 @@ export function WorkDetail() {
                             <span
                               key={detail}
                               className="px-3 py-1 text-xs rounded-full border"
-                              style={{ background: 'rgba(214,139,66,0.05)', borderColor: 'rgba(214,139,66,0.2)', color: '#888888' }}
+                              style={{ background: 'rgba(99,102,241,0.05)', borderColor: 'rgba(99,102,241,0.2)', color: '#888888' }}
                             >
                               {detail}
                             </span>
@@ -1361,20 +1369,20 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Impact & Value</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Impact & Value</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
                 <div
                   className="p-8 rounded-2xl border text-center"
-                  style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}
+                  style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}
                 >
                   <span className="text-5xl mb-4 inline-block">⚡</span>
                   <h4
-                    className="text-[#D68B42] mb-3"
-                    style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}
+                    className="text-[var(--accent)] mb-3"
+                    style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}
                   >
                     Efficiency
                   </h4>
@@ -1382,12 +1390,12 @@ export function WorkDetail() {
                     Automates iconological analysis & scriptwriting
                   </p>
                   <div className="space-y-3 text-left">
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
-                      <div className="text-[#D68B42] mb-1" style={{ fontSize: '1.5rem', fontFamily: '"DM Serif Display", serif' }}>95%</div>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
+                      <div className="text-[var(--accent)] mb-1" style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)' }}>95%</div>
                       <p className="text-[var(--text-muted)] text-xs">Faster content production</p>
                     </div>
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
-                      <div className="text-[#D68B42] mb-1" style={{ fontSize: '1.5rem', fontFamily: '"DM Serif Display", serif' }}>80%</div>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
+                      <div className="text-[var(--accent)] mb-1" style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)' }}>80%</div>
                       <p className="text-[var(--text-muted)] text-xs">Cost reduction</p>
                     </div>
                   </div>
@@ -1395,12 +1403,12 @@ export function WorkDetail() {
 
                 <div
                   className="p-8 rounded-2xl border text-center"
-                  style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}
+                  style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}
                 >
                   <span className="text-5xl mb-4 inline-block">🎭</span>
                   <h4
-                    className="text-[#D68B42] mb-3"
-                    style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}
+                    className="text-[var(--accent)] mb-3"
+                    style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}
                   >
                     Engagement
                   </h4>
@@ -1408,12 +1416,12 @@ export function WorkDetail() {
                     Immersive plug-and-play storytelling
                   </p>
                   <div className="space-y-3 text-left">
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
-                      <div className="text-[#D68B42] mb-1" style={{ fontSize: '1.5rem', fontFamily: '"DM Serif Display", serif' }}>3.5x</div>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
+                      <div className="text-[var(--accent)] mb-1" style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)' }}>3.5x</div>
                       <p className="text-[var(--text-muted)] text-xs">Higher visitor engagement</p>
                     </div>
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
-                      <div className="text-[#D68B42] mb-1" style={{ fontSize: '1.5rem', fontFamily: '"DM Serif Display", serif' }}>4.8/5</div>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
+                      <div className="text-[var(--accent)] mb-1" style={{ fontSize: '1.5rem', fontFamily: 'var(--font-display)' }}>4.8/5</div>
                       <p className="text-[var(--text-muted)] text-xs">Average satisfaction score</p>
                     </div>
                   </div>
@@ -1421,12 +1429,12 @@ export function WorkDetail() {
 
                 <div
                   className="p-8 rounded-2xl border text-center"
-                  style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}
+                  style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}
                 >
                   <span className="text-5xl mb-4 inline-block">📊</span>
                   <h4
-                    className="text-[#D68B42] mb-3"
-                    style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}
+                    className="text-[var(--accent)] mb-3"
+                    style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}
                   >
                     Analytics
                   </h4>
@@ -1434,13 +1442,13 @@ export function WorkDetail() {
                     Visitor feedback & socio-demographic insights
                   </p>
                   <div className="space-y-3 text-left">
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
                       <p className="text-[var(--text-muted)] text-xs mb-1">Real-time dashboards</p>
-                      <p className="text-[#D68B42] text-xs">✓ Visitor journey mapping</p>
+                      <p className="text-[var(--accent)] text-xs">✓ Visitor journey mapping</p>
                     </div>
-                    <div className="p-3 rounded-xl" style={{ background: 'rgba(214,139,66,0.08)' }}>
+                    <div className="p-3 rounded-xl" style={{ background: 'rgba(99,102,241,0.08)' }}>
                       <p className="text-[var(--text-muted)] text-xs mb-1">Deep insights</p>
-                      <p className="text-[#D68B42] text-xs">✓ Demographic analysis</p>
+                      <p className="text-[var(--accent)] text-xs">✓ Demographic analysis</p>
                     </div>
                   </div>
                 </div>
@@ -1451,10 +1459,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
@@ -1465,7 +1473,7 @@ export function WorkDetail() {
                     style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}
                   >
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                       {p.desc}
                     </p>
@@ -1488,37 +1496,37 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Digital Transformation at National Scale
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    Post Office UK serves <strong className="text-[#D68B42]">millions of citizens daily</strong> across 11,500+ branches.
+                    Post Office UK serves <strong className="text-[var(--accent)]">millions of citizens daily</strong> across 11,500+ branches.
                     The digital transformation needed to modernize both front-office (customer-facing) and back-office (operational)
                     systems while maintaining service continuity for critical government services, banking, and postal operations.
                   </p>
                   <p>
                     Key challenges included serving diverse user groups (from elderly pensioners to digital-native users), ensuring
-                    <strong className="text-[#D68B42]"> WCAG 2.1 AA compliance</strong> for accessibility, and creating a unified experience
+                    <strong className="text-[var(--accent)]"> WCAG 2.1 AA compliance</strong> for accessibility, and creating a unified experience
                     across web, mobile, and in-branch kiosks.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>11,500+</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>11,500+</div>
                       <p className="text-[var(--text-muted)] text-xs">Branches nationwide</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>Millions</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>Millions</div>
                       <p className="text-[var(--text-muted)] text-xs">Daily users served</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>WCAG AA</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>WCAG AA</div>
                       <p className="text-[var(--text-muted)] text-xs">Accessibility standard required</p>
                     </div>
                   </div>
@@ -1530,13 +1538,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">User Research</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">User Research</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-6" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-6" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Understanding Diverse User Needs
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-6">
@@ -1549,7 +1557,7 @@ export function WorkDetail() {
                       65+ demographic needed large touch targets, clear typography, and simple linear flows. Many required
                       assistance for pension collection and bill payments.
                     </p>
-                    <span className="text-xs text-[#D68B42]">40% of user base</span>
+                    <span className="text-xs text-[var(--accent)]">40% of user base</span>
                   </div>
                   <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                     <h4 className="font-medium mb-3 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1560,7 +1568,7 @@ export function WorkDetail() {
                       Counter staff needed efficient workflows to process multiple services quickly during peak hours while
                       maintaining service quality.
                     </p>
-                    <span className="text-xs text-[#D68B42]">Primary daily users</span>
+                    <span className="text-xs text-[var(--accent)]">Primary daily users</span>
                   </div>
                   <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                     <h4 className="font-medium mb-3 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1571,7 +1579,7 @@ export function WorkDetail() {
                       Younger demographics expected seamless mobile experiences, quick task completion, and minimal
                       branch visits.
                     </p>
-                    <span className="text-xs text-[#D68B42]">Growing segment</span>
+                    <span className="text-xs text-[var(--accent)]">Growing segment</span>
                   </div>
                   <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                     <h4 className="font-medium mb-3 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1582,7 +1590,7 @@ export function WorkDetail() {
                       Screen reader users, motor impairment, cognitive disabilities all required carefully considered
                       accessible design patterns.
                     </p>
-                    <span className="text-xs text-[#D68B42]">Legal requirement</span>
+                    <span className="text-xs text-[var(--accent)]">Legal requirement</span>
                   </div>
                 </div>
               </div>
@@ -1592,18 +1600,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Accessibility-First UX Architecture
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I led the UX architecture ensuring <strong className="text-[#D68B42]">WCAG 2.1 AA compliance from day one</strong>,
+                    I led the UX architecture ensuring <strong className="text-[var(--accent)]">WCAG 2.1 AA compliance from day one</strong>,
                     not as an afterthought. This meant semantic HTML, proper ARIA labels, keyboard navigation, sufficient color contrast,
                     and responsive typography that scaled beautifully across devices and accessibility tools.
                   </p>
@@ -1617,7 +1625,7 @@ export function WorkDetail() {
                         Reduced multi-step processes to essential actions only. Clear progress indicators and back-button
                         support for error recovery.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↓ 45% task completion time</span>
+                      <span className="text-xs text-[var(--accent)]">↓ 45% task completion time</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1627,7 +1635,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Every component tested with screen readers (NVDA, JAWS), keyboard-only navigation, and high-contrast modes.
                       </p>
-                      <span className="text-xs text-[#D68B42]">100% WCAG 2.1 AA compliant</span>
+                      <span className="text-xs text-[var(--accent)]">100% WCAG 2.1 AA compliant</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1637,7 +1645,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Created reusable component library in Figma ensuring consistency across all Post Office digital touchpoints.
                       </p>
-                      <span className="text-xs text-[#D68B42]">50+ components documented</span>
+                      <span className="text-xs text-[var(--accent)]">50+ components documented</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1647,7 +1655,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Collaborated with analytics team to instrument user flows and identify drop-off points for continuous improvement.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Weekly optimization cycles</span>
+                      <span className="text-xs text-[var(--accent)]">Weekly optimization cycles</span>
                     </div>
                   </div>
                 </div>
@@ -1658,28 +1666,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Impact</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>45%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>45%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Faster Task Completion</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Streamlined workflows reduced average service time from 8 to 4.4 minutes
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>100%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>100%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>WCAG Compliance</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     All digital touchpoints met WCAG 2.1 AA standards for accessibility
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>92%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>92%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Post-launch user satisfaction scores increased significantly across all demographics
@@ -1703,18 +1711,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Taming Financial Complexity
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    APEX FAC UK manages <strong className="text-[#D68B42]">billions in financial assets</strong> for institutional
+                    APEX FAC UK manages <strong className="text-[var(--accent)]">billions in financial assets</strong> for institutional
                     clients. Asset managers needed to monitor portfolios in real-time, execute complex trades, analyze multi-dimensional
                     data, and comply with strict regulatory requirements — all within a single unified platform.
                   </p>
@@ -1725,15 +1733,15 @@ export function WorkDetail() {
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>8+ weeks</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>8+ weeks</div>
                       <p className="text-[var(--text-muted)] text-xs">Onboarding time for new analysts</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>High</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>High</div>
                       <p className="text-[var(--text-muted)] text-xs">User error rate in transactions</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>Complex</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>Complex</div>
                       <p className="text-[var(--text-muted)] text-xs">Multi-dimensional data visualization needs</p>
                     </div>
                   </div>
@@ -1745,18 +1753,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Progressive Disclosure & Smart Defaults
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I redesigned the platform around <strong className="text-[#D68B42]">progressive disclosure</strong> and
+                    I redesigned the platform around <strong className="text-[var(--accent)]">progressive disclosure</strong> and
                     customizable workspaces. Asset managers see only what they need, when they need it. Critical data is surfaced
                     contextually, while advanced features are discoverable but not overwhelming.
                   </p>
@@ -1770,7 +1778,7 @@ export function WorkDetail() {
                         Real-time charts, heatmaps, and trend indicators that update instantly. Drill-down capability for detailed
                         analysis without losing context.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↑ 70% faster data insights</span>
+                      <span className="text-xs text-[var(--accent)]">↑ 70% faster data insights</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1781,7 +1789,7 @@ export function WorkDetail() {
                         Drag-and-drop workspace builder allowing asset managers to create personalized views for different
                         portfolio types and investment strategies.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Infinite flexibility</span>
+                      <span className="text-xs text-[var(--accent)]">Infinite flexibility</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1792,7 +1800,7 @@ export function WorkDetail() {
                         Smart templates for common operations. One-click execution of multi-step processes with built-in compliance
                         checks.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↓ 50% task completion time</span>
+                      <span className="text-xs text-[var(--accent)]">↓ 50% task completion time</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1803,7 +1811,7 @@ export function WorkDetail() {
                         Comprehensive component library ensuring visual consistency and technical scalability across the entire
                         platform.
                       </p>
-                      <span className="text-xs text-[#D68B42]">80+ components</span>
+                      <span className="text-xs text-[var(--accent)]">80+ components</span>
                     </div>
                   </div>
                 </div>
@@ -1814,10 +1822,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -1866,28 +1874,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Impact</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>50%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>50%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Faster Task Completion</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Streamlined workflows cut average operation time in half through automation and better UX
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>75%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>75%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Reduced Onboarding Time</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     New analyst onboarding dropped from 8 weeks to 2 weeks thanks to intuitive interface
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>95%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>95%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Asset managers reported high satisfaction with the redesigned platform's usability and power
@@ -1911,13 +1919,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Simplifying Complex Travel Booking
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -1927,20 +1935,20 @@ export function WorkDetail() {
                     unclear pricing.
                   </p>
                   <p>
-                    The goal was to create a <strong className="text-[#D68B42]">mobile-first experience</strong> that feels effortless,
+                    The goal was to create a <strong className="text-[var(--accent)]">mobile-first experience</strong> that feels effortless,
                     using AI to surface personalized recommendations while keeping users in control of their journey.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>65%</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>65%</div>
                       <p className="text-[var(--text-muted)] text-xs">Booking abandonment rate (industry avg)</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>12+</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>12+</div>
                       <p className="text-[var(--text-muted)] text-xs">Steps to complete typical booking</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '1.8rem', fontFamily: '"DM Serif Display", serif' }}>High</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '1.8rem', fontFamily: 'var(--font-display)' }}>High</div>
                       <p className="text-[var(--text-muted)] text-xs">Decision fatigue from too many options</p>
                     </div>
                   </div>
@@ -1952,18 +1960,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   AI-Powered Personalization Meets Intuitive UX
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed a <strong className="text-[#D68B42]">conversational booking flow</strong> that feels more like
+                    I designed a <strong className="text-[var(--accent)]">conversational booking flow</strong> that feels more like
                     planning with a travel agent than filling out forms. AI analyzes user preferences, past bookings, budget, and
                     travel style to surface personalized recommendations — while keeping full manual control available.
                   </p>
@@ -1977,7 +1985,7 @@ export function WorkDetail() {
                         Smart suggestions based on travel history, preferences, and real-time pricing. "We think you'll love this"
                         section with contextual explanations.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↑ 85% recommendation acceptance</span>
+                      <span className="text-xs text-[var(--accent)]">↑ 85% recommendation acceptance</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1988,7 +1996,7 @@ export function WorkDetail() {
                         Reduced 12-step process to 4 core screens with smart defaults, inline validation, and clear progress
                         indicators.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↓ 70% faster bookings</span>
+                      <span className="text-xs text-[var(--accent)]">↓ 70% faster bookings</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -1998,7 +2006,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Integrated Apple Pay, Google Pay, and saved payment methods. Split payment options for group travel.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Seamless checkout</span>
+                      <span className="text-xs text-[var(--accent)]">Seamless checkout</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2008,7 +2016,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Thumb-friendly navigation, offline mode for itinerary access, and iOS/Android platform-specific patterns.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Native feel on both platforms</span>
+                      <span className="text-xs text-[var(--accent)]">Native feel on both platforms</span>
                     </div>
                   </div>
                 </div>
@@ -2019,10 +2027,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -2069,28 +2077,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Impact</span>
               </div>
               <div className="grid sm:grid-cols-3 gap-4">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>65%</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>65%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Booking Completion Rate</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Streamlined UX increased completion from industry average of 35% to 65%
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>3.2 min</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>3.2 min</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Average Booking Time</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     Reduced from 11 minutes to 3.2 minutes through AI assistance and simplified flows
                   </p>
                 </div>
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                  <div className="text-[#D68B42] mb-3" style={{ fontSize: '2.5rem', fontFamily: '"DM Serif Display", serif' }}>4.8</div>
+                  <div className="text-[var(--accent)] mb-3" style={{ fontSize: '2.5rem', fontFamily: 'var(--font-display)' }}>4.8</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>App Store Rating</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.6 }}>
                     High user satisfaction reflected in iOS and Android store ratings
@@ -2113,33 +2121,33 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Designing for Arabic RTL and Cultural UX
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    GoFursan needed a modern airline booking experience for Arabic-speaking markets with full <strong className="text-[#D68B42]">Right-to-Left (RTL) layout support</strong>. This wasn't just mirroring a left-to-right design — it required rethinking information hierarchy, navigation patterns, and visual flow for native RTL readers.
+                    GoFursan needed a modern airline booking experience for Arabic-speaking markets with full <strong className="text-[var(--accent)]">Right-to-Left (RTL) layout support</strong>. This wasn't just mirroring a left-to-right design — it required rethinking information hierarchy, navigation patterns, and visual flow for native RTL readers.
                   </p>
                   <p>
-                    Beyond RTL, the design needed to respect <strong className="text-[#D68B42]">cultural UX considerations</strong>: family travel patterns (larger groups, multi-generational), prayer times during flights, halal meal preferences, and payment methods popular in the Middle East region.
+                    Beyond RTL, the design needed to respect <strong className="text-[var(--accent)]">cultural UX considerations</strong>: family travel patterns (larger groups, multi-generational), prayer times during flights, halal meal preferences, and payment methods popular in the Middle East region.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>RTL</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>RTL</div>
                       <p className="text-[var(--text-muted)] text-xs">Full Arabic language support</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Responsive</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Responsive</div>
                       <p className="text-[var(--text-muted)] text-xs">Desktop, tablet, mobile</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Cultural</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Cultural</div>
                       <p className="text-[var(--text-muted)] text-xs">Regional UX patterns</p>
                     </div>
                   </div>
@@ -2151,18 +2159,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Native RTL Design with Cultural Intelligence
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed GoFursan's booking experience with <strong className="text-[#D68B42]">RTL-first thinking</strong>, not as an afterthought. Every component, from navigation to form layouts to calendar widgets, was built specifically for Arabic reading patterns. The design also incorporated regional preferences like family seating selection and culturally relevant service options.
+                    I designed GoFursan's booking experience with <strong className="text-[var(--accent)]">RTL-first thinking</strong>, not as an afterthought. Every component, from navigation to form layouts to calendar widgets, was built specifically for Arabic reading patterns. The design also incorporated regional preferences like family seating selection and culturally relevant service options.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -2173,7 +2181,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Not just mirrored — calendar widgets, date pickers, progress indicators, and navigation all designed natively for RTL flow.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Authentic Arabic UX</span>
+                      <span className="text-xs text-[var(--accent)]">Authentic Arabic UX</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2183,7 +2191,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Group seat selection tools, child meal preferences, multi-generational booking flows optimized for family travel patterns.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Cultural relevance</span>
+                      <span className="text-xs text-[var(--accent)]">Cultural relevance</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2193,7 +2201,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Prayer time indicators, halal meal options, Qibla direction, and region-specific payment methods (SADAD, Mada).
                       </p>
-                      <span className="text-xs text-[#D68B42]">Thoughtful localization</span>
+                      <span className="text-xs text-[var(--accent)]">Thoughtful localization</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2203,7 +2211,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Seamless experience across desktop, tablet, and mobile with consistent RTL behavior and touch-optimized interactions.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Cross-platform excellence</span>
+                      <span className="text-xs text-[var(--accent)]">Cross-platform excellence</span>
                     </div>
                   </div>
                 </div>
@@ -2214,10 +2222,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -2263,10 +2271,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
@@ -2282,7 +2290,7 @@ export function WorkDetail() {
                     style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}
                   >
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                       {p.desc}
                     </p>
@@ -2295,28 +2303,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>85%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>85%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Arabic-speaking users praised the authentic RTL experience and cultural attention to detail.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>40%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>40%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Faster Family Bookings</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Group seat selection and family-focused features reduced booking time significantly.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>100%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>100%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>RTL Consistency</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Every component and interaction pattern properly supports right-to-left layout.
@@ -2339,13 +2347,13 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Integrating Loyalty Without Adding Complexity
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
@@ -2353,19 +2361,19 @@ export function WorkDetail() {
                     Airline loyalty programs are powerful drivers of repeat bookings, but they often complicate the user experience. Users struggle to understand point values, redemption options, tier benefits, and how to maximize rewards — leading to low engagement and missed revenue opportunities.
                   </p>
                   <p>
-                    The challenge was to <strong className="text-[#D68B42]">seamlessly integrate loyalty rewards</strong> into the booking flow without overwhelming users with points calculations, complex rules, or decision paralysis. The design needed to surface value clearly while keeping the booking experience effortless.
+                    The challenge was to <strong className="text-[var(--accent)]">seamlessly integrate loyalty rewards</strong> into the booking flow without overwhelming users with points calculations, complex rules, or decision paralysis. The design needed to surface value clearly while keeping the booking experience effortless.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Low</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Low</div>
                       <p className="text-[var(--text-muted)] text-xs">Loyalty program engagement</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Confusing</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Confusing</div>
                       <p className="text-[var(--text-muted)] text-xs">Point value understanding</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Hidden</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Hidden</div>
                       <p className="text-[var(--text-muted)] text-xs">Reward visibility in booking</p>
                     </div>
                   </div>
@@ -2377,18 +2385,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Gamified Loyalty with Transparent Value
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed a <strong className="text-[#D68B42]">gamified loyalty experience</strong> that surfaces rewards contextually throughout the booking journey. Users see exactly how many points they'll earn, what those points are worth in real money, and how close they are to their next reward tier — all without cluttering the interface.
+                    I designed a <strong className="text-[var(--accent)]">gamified loyalty experience</strong> that surfaces rewards contextually throughout the booking journey. Users see exactly how many points they'll earn, what those points are worth in real money, and how close they are to their next reward tier — all without cluttering the interface.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -2399,7 +2407,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Visual progress bars showing points earned, tier status, and next milestone. "3 more flights to Gold!" creates urgency and motivation.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↑ 45% repeat bookings</span>
+                      <span className="text-xs text-[var(--accent)]">↑ 45% repeat bookings</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2409,7 +2417,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Points displayed alongside dollar values: "8,500 pts ($127 value)". Users immediately understand what they're earning.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Transparent rewards</span>
+                      <span className="text-xs text-[var(--accent)]">Transparent rewards</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2419,7 +2427,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         One-click option to pay with points, partial payment mixing points and cash, and "best value" redemption suggestions.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Effortless point usage</span>
+                      <span className="text-xs text-[var(--accent)]">Effortless point usage</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2429,7 +2437,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Contextual callouts showing tier-specific perks: "As Gold, you get priority boarding and free bags on this flight!"
                       </p>
-                      <span className="text-xs text-[#D68B42]">Perceived value boost</span>
+                      <span className="text-xs text-[var(--accent)]">Perceived value boost</span>
                     </div>
                   </div>
                 </div>
@@ -2440,10 +2448,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -2489,28 +2497,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>45%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>45%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Increase in Repeat Bookings</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Gamification and clear reward visibility drove significant loyalty engagement and retention.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>3.2x</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>3.2x</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Higher Point Redemption</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Transparent value translation and smart recommendations tripled point redemption rates.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>88%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>88%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Loyalty Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Users found the program easy to understand and felt rewarded for their loyalty.
@@ -2533,33 +2541,33 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Building Trust in Cryptocurrency Payments
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    International travelers face currency conversion fees, fluctuating exchange rates, and payment friction when booking hotels abroad. Cryptocurrency and borderless payment solutions promise to solve these problems, but <strong className="text-[#D68B42]">trust and usability barriers</strong> prevent mainstream adoption.
+                    International travelers face currency conversion fees, fluctuating exchange rates, and payment friction when booking hotels abroad. Cryptocurrency and borderless payment solutions promise to solve these problems, but <strong className="text-[var(--accent)]">trust and usability barriers</strong> prevent mainstream adoption.
                   </p>
                   <p>
                     The challenge was to design a hotel booking experience that makes cryptocurrency payment feel as safe and simple as using a credit card, while educating users about the benefits without overwhelming them with blockchain jargon.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Low</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Low</div>
                       <p className="text-[var(--text-muted)] text-xs">Trust in crypto payments</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>High</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>High</div>
                       <p className="text-[var(--text-muted)] text-xs">Currency conversion fees</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Complex</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Complex</div>
                       <p className="text-[var(--text-muted)] text-xs">Multi-currency pricing</p>
                     </div>
                   </div>
@@ -2571,18 +2579,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Transparent Borderless Payments with Trust Signals
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed a <strong className="text-[#D68B42]">hybrid payment experience</strong> that treats cryptocurrency as just another payment option — no different from credit cards or PayPal. Clear explanations of benefits (no conversion fees, instant confirmation), real-time exchange rates, and strong security indicators build confidence throughout the booking journey.
+                    I designed a <strong className="text-[var(--accent)]">hybrid payment experience</strong> that treats cryptocurrency as just another payment option — no different from credit cards or PayPal. Clear explanations of benefits (no conversion fees, instant confirmation), real-time exchange rates, and strong security indicators build confidence throughout the booking journey.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -2593,7 +2601,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Display prices in user's local currency, hotel's currency, and crypto equivalent side-by-side. Live exchange rates with zero hidden fees.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Full price clarity</span>
+                      <span className="text-xs text-[var(--accent)]">Full price clarity</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2603,7 +2611,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Visual security indicators, blockchain confirmation status, escrow protection messaging, and clear refund policies.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Trust-building design</span>
+                      <span className="text-xs text-[var(--accent)]">Trust-building design</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2613,7 +2621,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Contextual help explaining crypto benefits without jargon. "Why crypto?" section with clear cost savings examples.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Just-in-time education</span>
+                      <span className="text-xs text-[var(--accent)]">Just-in-time education</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2623,7 +2631,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         One-click crypto payment with QR code or wallet integration. Fallback to traditional payment if user abandons.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Frictionless experience</span>
+                      <span className="text-xs text-[var(--accent)]">Frictionless experience</span>
                     </div>
                   </div>
                 </div>
@@ -2634,10 +2642,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -2683,28 +2691,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>28%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>28%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Crypto Payment Adoption</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Clear UX and trust signals drove 28% of international travelers to pay with cryptocurrency.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>$47</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>$47</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Avg. Savings Per Booking</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Users saved an average of $47 per international hotel booking by avoiding conversion fees.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>4.5/5</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>4.5/5</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>User Confidence Score</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     High trust ratings for crypto payment security and transparency after booking completion.
@@ -2727,33 +2735,33 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Empowering Travel Agents with Modern Tools
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    Travel agents juggle multiple booking systems, client communications, itinerary management, and commission tracking across fragmented tools. This <strong className="text-[#D68B42]">operational complexity</strong> slows down bookings, creates errors, and prevents agents from scaling their business.
+                    Travel agents juggle multiple booking systems, client communications, itinerary management, and commission tracking across fragmented tools. This <strong className="text-[var(--accent)]">operational complexity</strong> slows down bookings, creates errors, and prevents agents from scaling their business.
                   </p>
                   <p>
-                    The challenge was to design a comprehensive <strong className="text-[#D68B42]">B2B platform</strong> that consolidates all agent workflows into a single, efficient interface — enabling faster bookings, better client management, and increased profitability without overwhelming users with complexity.
+                    The challenge was to design a comprehensive <strong className="text-[var(--accent)]">B2B platform</strong> that consolidates all agent workflows into a single, efficient interface — enabling faster bookings, better client management, and increased profitability without overwhelming users with complexity.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>5-7</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>5-7</div>
                       <p className="text-[var(--text-muted)] text-xs">Systems agents switch between</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>40min</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>40min</div>
                       <p className="text-[var(--text-muted)] text-xs">Average time per booking</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>High</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>High</div>
                       <p className="text-[var(--text-muted)] text-xs">Error rate from manual work</p>
                     </div>
                   </div>
@@ -2765,18 +2773,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Unified Agent Workspace with Smart Automation
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed a <strong className="text-[#D68B42]">unified dashboard</strong> consolidating search, booking, client management, communication, and reporting into one seamless workflow. Smart automation handles repetitive tasks (commission calculations, itinerary formatting, payment reminders) while agents focus on high-value client relationships.
+                    I designed a <strong className="text-[var(--accent)]">unified dashboard</strong> consolidating search, booking, client management, communication, and reporting into one seamless workflow. Smart automation handles repetitive tasks (commission calculations, itinerary formatting, payment reminders) while agents focus on high-value client relationships.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -2787,7 +2795,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Single search interface querying flights, hotels, car rentals, and activities across multiple suppliers simultaneously. Compare rates in real-time.
                       </p>
-                      <span className="text-xs text-[#D68B42]">↓ 60% search time</span>
+                      <span className="text-xs text-[var(--accent)]">↓ 60% search time</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2797,7 +2805,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Complete client profiles with booking history, preferences, communication logs, and automated follow-ups for birthdays and anniversaries.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Better client retention</span>
+                      <span className="text-xs text-[var(--accent)]">Better client retention</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2807,7 +2815,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Drag-and-drop itinerary creation with beautiful PDF generation, real-time pricing updates, and instant sharing with clients.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Professional presentation</span>
+                      <span className="text-xs text-[var(--accent)]">Professional presentation</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -2817,7 +2825,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Real-time commission calculations, earnings dashboard, and automated reconciliation with supplier payments.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Financial clarity</span>
+                      <span className="text-xs text-[var(--accent)]">Financial clarity</span>
                     </div>
                   </div>
                 </div>
@@ -2828,10 +2836,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -2877,10 +2885,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
@@ -2896,7 +2904,7 @@ export function WorkDetail() {
                     style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}
                   >
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                       {p.desc}
                     </p>
@@ -2909,28 +2917,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>40%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>40%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Reduced Booking Time</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Average booking time decreased from 40 minutes to 24 minutes through workflow consolidation.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>3.2x</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>3.2x</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Higher Agent Productivity</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Agents handle 3.2x more bookings per day with the unified platform and automation features.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>92%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>92%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Agent Satisfaction</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Travel agents report significantly improved job satisfaction and work-life balance.
@@ -2953,33 +2961,33 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Designing for Diverse User Demographics
                 </h3>
                 <div className="space-y-4 text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
                   <p>
-                    TI Travel App needed to serve <strong className="text-[#D68B42]">first-time app users and digital novices</strong> alongside tech-savvy travelers. This required designing intuitive navigation patterns that wouldn't overwhelm less experienced users while still providing power features for advanced travelers.
+                    TI Travel App needed to serve <strong className="text-[var(--accent)]">first-time app users and digital novices</strong> alongside tech-savvy travelers. This required designing intuitive navigation patterns that wouldn't overwhelm less experienced users while still providing power features for advanced travelers.
                   </p>
                   <p>
-                    The app needed to support the <strong className="text-[#D68B42]">full travel lifecycle</strong>: search, booking, itinerary management, offline access, real-time updates, and post-trip feedback — all within a cohesive mobile experience for iOS and Android.
+                    The app needed to support the <strong className="text-[var(--accent)]">full travel lifecycle</strong>: search, booking, itinerary management, offline access, real-time updates, and post-trip feedback — all within a cohesive mobile experience for iOS and Android.
                   </p>
                   <div className="grid sm:grid-cols-3 gap-4 mt-6">
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Diverse</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Diverse</div>
                       <p className="text-[var(--text-muted)] text-xs">User skill levels to support</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Full</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Full</div>
                       <p className="text-[var(--text-muted)] text-xs">Travel lifecycle coverage</p>
                     </div>
                     <div className="p-4 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
-                      <div className="text-[#D68B42] mb-2" style={{ fontSize: '2rem', fontFamily: '"DM Serif Display", serif' }}>Dual</div>
+                      <div className="text-[var(--accent)] mb-2" style={{ fontSize: '2rem', fontFamily: 'var(--font-display)' }}>Dual</div>
                       <p className="text-[var(--text-muted)] text-xs">Platform (iOS + Android)</p>
                     </div>
                   </div>
@@ -2991,18 +2999,18 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Solution</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Solution</span>
               </div>
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
-                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.5rem' }}>
+                <h3 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.5rem' }}>
                   Intuitive Navigation with Progressive Feature Discovery
                 </h3>
                 <div className="space-y-6">
                   <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.85 }}>
-                    I designed TI Travel with <strong className="text-[#D68B42]">familiar mobile patterns</strong> that feel native to both iOS and Android users. The core booking flow uses a simple tab-based structure anyone can understand, while advanced features (filters, multi-city trips, offline mode) are discoverable but not intrusive.
+                    I designed TI Travel with <strong className="text-[var(--accent)]">familiar mobile patterns</strong> that feel native to both iOS and Android users. The core booking flow uses a simple tab-based structure anyone can understand, while advanced features (filters, multi-city trips, offline mode) are discoverable but not intrusive.
                   </p>
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
@@ -3013,7 +3021,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Respects iOS and Android design guidelines while maintaining brand consistency. iOS users get bottom navigation, Android users get material design patterns.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Feels native everywhere</span>
+                      <span className="text-xs text-[var(--accent)]">Feels native everywhere</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -3023,7 +3031,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Core booking flow has minimal steps with smart defaults. Advanced filters and options revealed through progressive disclosure.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Low floor, high ceiling</span>
+                      <span className="text-xs text-[var(--accent)]">Low floor, high ceiling</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -3033,7 +3041,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Central trip management with all bookings, confirmations, maps, and check-in details in one place. Offline access for travel without data.
                       </p>
-                      <span className="text-xs text-[#D68B42]">One source of truth</span>
+                      <span className="text-xs text-[var(--accent)]">One source of truth</span>
                     </div>
                     <div className="p-5 rounded-xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}>
                       <h4 className="font-medium mb-2 flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
@@ -3043,7 +3051,7 @@ export function WorkDetail() {
                       <p className="text-[var(--text-muted)] text-sm mb-3" style={{ lineHeight: 1.7 }}>
                         Contextual alerts for flight delays, gate changes, check-in reminders, and price drops. Not spammy — only what users need, when they need it.
                       </p>
-                      <span className="text-xs text-[#D68B42]">Right time, right info</span>
+                      <span className="text-xs text-[var(--accent)]">Right time, right info</span>
                     </div>
                   </div>
                 </div>
@@ -3054,10 +3062,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Key Features</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Key Features</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
@@ -3103,10 +3111,10 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
               </div>
               <div className="grid sm:grid-cols-5 gap-4">
                 {[
@@ -3122,7 +3130,7 @@ export function WorkDetail() {
                     style={{ background: 'var(--bg-card)', borderColor: 'var(--border-dark)' }}
                   >
                     <span className="text-4xl mb-3 inline-block">{p.icon}</span>
-                    <h4 className="text-[#D68B42] mb-2 font-medium">{p.phase}</h4>
+                    <h4 className="text-[var(--accent)] mb-2 font-medium">{p.phase}</h4>
                     <p className="text-[var(--text-muted)] text-xs" style={{ lineHeight: 1.6 }}>
                       {p.desc}
                     </p>
@@ -3135,28 +3143,28 @@ export function WorkDetail() {
             <div>
               <div
                 className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-                style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                <span className="text-xs text-[#D68B42] tracking-wider uppercase">Results & Impact</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Results & Impact</span>
               </div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>4.7/5</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>4.7/5</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>App Store Rating</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     High satisfaction scores on both iOS App Store and Google Play reflecting intuitive UX design.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>78%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>78%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>First-Time User Success</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     First-time app users successfully complete bookings without assistance, validating intuitive navigation.
                   </p>
                 </div>
-                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
-                  <div className="text-[#D68B42] mb-2" style={{ fontSize: '3rem', fontFamily: '"DM Serif Display", serif' }}>92%</div>
+                <div className="p-8 rounded-2xl border" style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
+                  <div className="text-[var(--accent)] mb-2" style={{ fontSize: '3rem', fontFamily: 'var(--font-display)' }}>92%</div>
                   <p className="font-medium mb-2" style={{ color: 'var(--text-primary)' }}>Offline Feature Usage</p>
                   <p className="text-[var(--text-muted)] text-sm" style={{ lineHeight: 1.7 }}>
                     Travelers actively use offline itinerary access, especially for international trips.
@@ -3181,9 +3189,9 @@ export function WorkDetail() {
               {/* Challenge */}
               <div className="p-8 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border mb-4"
-                  style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                  <span className="text-xs text-[#D68B42] tracking-wider uppercase">The Challenge</span>
+                  style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                  <span className="text-xs text-[var(--accent)] tracking-wider uppercase">The Challenge</span>
                 </div>
                 <p className="text-[var(--text-secondary)]" style={{ lineHeight: 1.9 }}>{d.challenge}</p>
               </div>
@@ -3191,19 +3199,19 @@ export function WorkDetail() {
               {/* Design Process */}
               <div>
                 <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border mb-5"
-                  style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                  <span className="text-xs text-[#D68B42] tracking-wider uppercase">Design Process</span>
+                  style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+                  <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                  <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Design Process</span>
                 </div>
                 <div className="flex flex-wrap gap-2 items-center">
                   {steps.map((step, si) => (
                     <div key={si} className="flex items-center gap-2">
                       <span className="px-3 py-1.5 rounded-lg text-sm font-medium text-[var(--text-secondary)] border"
-                        style={{ background: 'rgba(214,139,66,0.06)', borderColor: 'rgba(214,139,66,0.2)' }}>
+                        style={{ background: 'rgba(99,102,241,0.06)', borderColor: 'rgba(99,102,241,0.2)' }}>
                         {step}
                       </span>
                       {si < steps.length - 1 && (
-                        <span className="text-[#D68B42] text-xs font-bold">→</span>
+                        <span className="text-[var(--accent)] text-xs font-bold">→</span>
                       )}
                     </div>
                   ))}
@@ -3214,15 +3222,15 @@ export function WorkDetail() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}>
                   <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border mb-4"
-                    style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                    <span className="text-xs text-[#D68B42] tracking-wider uppercase">Target Users</span>
+                    style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                    <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Target Users</span>
                   </div>
                   <div className="space-y-2">
                     {d.users.map((u) => (
                       <div key={u} className="flex items-center gap-2.5">
                         <div className="w-6 h-6 rounded-full flex items-center justify-center text-xs text-[#0A0A0A] font-bold flex-shrink-0"
-                          style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}>
+                          style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}>
                           {u[0]}
                         </div>
                         <span className="text-[var(--text-secondary)] text-sm">{u}</span>
@@ -3232,16 +3240,16 @@ export function WorkDetail() {
                 </div>
 
                 <div className="p-6 rounded-2xl border"
-                  style={{ background: 'linear-gradient(135deg, rgba(214,139,66,0.07), rgba(230,166,100,0.03))', borderColor: 'rgba(214,139,66,0.25)' }}>
+                  style={{ background: 'linear-gradient(135deg, rgba(99,102,241,0.07), rgba(129,140,248,0.03))', borderColor: 'rgba(99,102,241,0.25)' }}>
                   <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border mb-4"
-                    style={{ background: 'rgba(214,139,66,0.1)', borderColor: 'rgba(214,139,66,0.3)' }}>
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-                    <span className="text-xs text-[#D68B42] tracking-wider uppercase">Outcomes & Impact</span>
+                    style={{ background: 'rgba(99,102,241,0.1)', borderColor: 'rgba(99,102,241,0.3)' }}>
+                    <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                    <span className="text-xs text-[var(--accent)] tracking-wider uppercase">Outcomes & Impact</span>
                   </div>
                   <div className="space-y-2.5">
                     {d.outcomes.map((o) => (
                       <div key={o} className="flex items-start gap-2.5">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42] mt-2 flex-shrink-0" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 flex-shrink-0" />
                         <span className="text-[var(--text-secondary)] text-sm" style={{ lineHeight: 1.7 }}>{o}</span>
                       </div>
                     ))}
@@ -3273,8 +3281,8 @@ export function WorkDetail() {
           )}
           <Link
             to="/contact"
-            className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl border font-medium text-[#D68B42] transition-all hover:bg-[#D68B42]/5"
-            style={{ borderColor: 'rgba(214,139,66,0.35)' }}
+            className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl border font-medium text-[var(--accent)] transition-all hover:bg-[var(--accent)]/5"
+            style={{ borderColor: 'rgba(99,102,241,0.35)' }}
           >
             <Mail className="w-4 h-4" />
             <span>Discuss this Project</span>
@@ -3290,8 +3298,8 @@ export function WorkDetail() {
           {nextProject && nextProject.id !== project.id && (
             <Link
               to={`/work/${getProjectSlug(nextProject)}`}
-              className="ml-auto inline-flex items-center space-x-2 px-6 py-3 rounded-xl border font-medium text-[#D68B42] transition-all hover:bg-[#D68B42]/5"
-              style={{ borderColor: 'rgba(214,139,66,0.35)' }}
+              className="ml-auto inline-flex items-center space-x-2 px-6 py-3 rounded-xl border font-medium text-[var(--accent)] transition-all hover:bg-[var(--accent)]/5"
+              style={{ borderColor: 'rgba(99,102,241,0.35)' }}
             >
               <span>Next: {nextProject.title}</span>
               <ChevronRight className="w-4 h-4" />

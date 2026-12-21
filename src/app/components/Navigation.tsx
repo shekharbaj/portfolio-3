@@ -30,74 +30,98 @@ export function Navigation() {
       {/* Skip to main content link for keyboard navigation */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:rounded-lg focus:text-[#0A0A0A] focus:font-medium focus:shadow-xl"
-        style={{ background: 'linear-gradient(135deg, #D68B42, #E6A664)' }}
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-6 focus:py-3 focus:rounded-lg focus:text-white focus:font-medium focus:shadow-xl"
+        style={{ background: 'var(--accent)' }}
       >
         Skip to main content
       </a>
 
-      <motion.nav
-        role="navigation"
-        aria-label="Main navigation"
-        initial={{ y: -100, opacity: 0 }}
+      <motion.header
+        role="banner"
+        initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b ${
-          isScrolled
-            ? 'backdrop-blur-2xl shadow-lg'
-            : 'bg-transparent border-transparent'
+        transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+        className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? 'top-2.5 px-3 sm:px-6' : 'top-0 px-0'
         }`}
-        style={isScrolled ? {
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          background: theme === 'dark' ? 'rgba(6, 29, 47, 0.82)' : 'rgba(247, 248, 250, 0.85)',
-          borderColor: theme === 'dark' ? 'rgba(214, 139, 66, 0.2)' : 'rgba(8, 43, 69, 0.12)',
-          boxShadow: theme === 'dark'
-            ? '0 8px 32px 0 rgba(0, 0, 0, 0.35)'
-            : '0 8px 32px 0 rgba(8, 43, 69, 0.08)',
-        } : {}}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
+        <nav
+          role="navigation"
+          aria-label="Main navigation"
+          className={`mx-auto transition-all duration-300 ${
+            isScrolled
+              ? 'max-w-6xl rounded-2xl border backdrop-blur-xl shadow-lg'
+              : 'max-w-7xl border-b border-transparent bg-transparent'
+          }`}
+          style={
+            isScrolled
+              ? {
+                  backdropFilter: 'blur(20px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                  background: theme === 'dark' ? 'rgba(18, 21, 28, 0.78)' : 'rgba(255, 255, 255, 0.82)',
+                  borderColor: 'var(--border-dark)',
+                  boxShadow:
+                    theme === 'dark'
+                      ? '0 12px 36px rgba(0, 0, 0, 0.45)'
+                      : '0 10px 30px rgba(15, 23, 42, 0.08)',
+                }
+              : {}
+          }
+        >
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-14 lg:h-16' : 'h-16 lg:h-20'}`}>
 
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-3 group shrink-0">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                viewBox="-12 -12 240 266"
+                viewBox="200 165 590 670"
                 className="w-10 h-11 object-contain transition-transform duration-300 group-hover:scale-105"
                 aria-label="Bimlendu Shekhar Bajpayee Logo"
               >
-                <title>Bajpayee — Beyond the Obvious</title>
+                <title>Bajpayee B monogram</title>
+                <defs>
+                  <linearGradient id="nav-logo-base">
+                    <stop stopColor={theme === 'dark' ? '#E2E8F0' : '#0f172a'} />
+                    <stop offset="1" stopColor={theme === 'dark' ? '#E2E8F0' : '#0f172a'} />
+                  </linearGradient>
+                  <linearGradient id="nav-logo-accent">
+                    <stop stopColor="#6366F1" />
+                    <stop offset="1" stopColor="#6366F1" />
+                  </linearGradient>
+                  <linearGradient id="nav-logo-fold" x1="0" y1="1" x2="1" y2="0">
+                    <stop stopColor="#6366F1" />
+                    <stop offset="1" stopColor={theme === 'dark' ? '#312E81' : '#0f172a'} />
+                  </linearGradient>
+                </defs>
                 <g id="B-monogram">
                   <path
-                    id="navy-base"
-                    d="M94 116 C211 102 232 237 117 242 L22 242 C151 206 150 141 72 125Z"
-                    fill={theme === 'dark' ? '#E6EEF5' : '#082B45'}
-                    className="transition-colors duration-300"
+                    id="navy-lower-loop"
+                    fill="url(#nav-logo-base)"
+                    d="M 462,474 C 620,453 764,493 770,625 C 777,736 688,817 578,817 L 303,817 C 448,775 572,723 574,633 C 577,554 518,499 462,474 Z"
                   />
                   <path
-                    id="copper-upper"
-                    d="M15 0 L112 0 C201 0 218 102 135 117 C77 127 37 119 0 182 C2 123 63 116 64 66 C66 30 49 8 15 0Z"
-                    fill="#D68B42"
+                    id="copper-ribbon-fold"
+                    fill="url(#nav-logo-fold)"
+                    d="M 294,183 L 555,183 C 644,183 701,237 702,306 C 704,423 621,504 486,505 C 350,504 254,562 220,667 C 217,589 273,530 353,483 C 418,445 454,403 455,333 C 455,250 394,205 294,183 Z"
                   />
                   <path
-                    id="copper-ribbon"
-                    d="M0 182 C11 120 85 110 144 83 C179 68 186 49 185 40 C208 91 166 125 107 125 C53 125 17 145 0 182Z"
-                    fill="#AE5C22"
+                    id="copper-upper-face"
+                    fill="url(#nav-logo-accent)"
+                    d="M 294,183 L 555,183 C 634,183 699,235 702,301 C 704,375 605,414 507,447 C 435,471 373,487 320,519 C 391,468 415,426 415,350 C 415,265 376,207 294,183 Z"
                   />
                 </g>
               </svg>
               <div className="hidden sm:flex flex-col leading-none">
                 <span
                   className="font-light tracking-tight whitespace-nowrap"
-                  style={{ color: '#D68B42', fontSize: '0.95rem', lineHeight: 1.05 }}
+                  style={{ color: theme === 'dark' ? '#818CF8' : '#4F46E5', fontSize: '0.95rem', lineHeight: 1.05 }}
                 >
                   Bimlendu Shekhar
                 </span>
                 <span
                   className="font-bold tracking-tight whitespace-nowrap"
-                  style={{ color: 'var(--text-primary)', fontSize: '1.12rem', lineHeight: 1.05 }}
+                  style={{ color: theme === 'dark' ? '#E2E8F0' : '#0f172a', fontSize: '1.12rem', lineHeight: 1.05 }}
                 >
                   Bajpayee
                 </span>
@@ -106,9 +130,9 @@ export function Navigation() {
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <span>Product</span>
-                  <span style={{ color: '#D68B42' }}>×</span>
+                  <span style={{ color: 'var(--accent)' }}>×</span>
                   <span>Experience</span>
-                  <span style={{ color: '#D68B42' }}>×</span>
+                  <span style={{ color: 'var(--accent)' }}>×</span>
                   <span>Design</span>
                 </span>
               </div>
@@ -122,18 +146,22 @@ export function Navigation() {
                   to={link.to}
                   end={link.to === '/'}
                   style={({ isActive }) => ({
-                    color: isActive ? 'var(--accent-gold)' : 'var(--text-secondary)',
+                    color: isActive ? 'var(--text-primary)' : 'var(--text-muted)',
                   })}
-                  className="relative px-5 py-2 text-sm tracking-wide transition-all rounded-lg hover:bg-opacity-5"
+                  className="relative px-4 py-2 text-sm font-medium tracking-tight transition-colors rounded-lg hover:text-[var(--text-primary)]"
                 >
                   {({ isActive }) => (
                     <>
-                      {link.label}
+                      <span className="relative z-10">{link.label}</span>
                       {isActive && (
                         <motion.div
-                          layoutId="activeNavUnderline"
-                          className="absolute bottom-0 left-3 right-3 h-px"
-                          style={{ background: `linear-gradient(to right, transparent, var(--accent-gold), transparent)` }}
+                          layoutId="activeNavPill"
+                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          className="absolute inset-0 rounded-lg border"
+                          style={{
+                            background: 'var(--accent-soft)',
+                            borderColor: 'var(--accent-border)',
+                          }}
                         />
                       )}
                     </>
@@ -143,16 +171,17 @@ export function Navigation() {
             </div>
 
             {/* Right actions */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2.5">
               {/* Theme Toggle */}
               <motion.button
                 onClick={toggleTheme}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-                className="hidden sm:flex p-2 rounded-lg transition-all"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                className="hidden sm:flex p-2 rounded-lg border transition-colors"
                 style={{
-                  background: 'var(--accent-gold)',
-                  color: theme === 'dark' ? '#0A0A0A' : '#FFFFFF',
+                  background: 'var(--bg-secondary)',
+                  borderColor: 'var(--border-dark)',
+                  color: 'var(--text-secondary)',
                 }}
                 aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               >
@@ -257,8 +286,8 @@ export function Navigation() {
               transition={{ duration: 0.3 }}
               className="lg:hidden overflow-hidden backdrop-blur-xl border-t"
               style={{
-                background: theme === 'dark' ? 'rgba(6, 29, 47, 0.98)' : 'rgba(247, 248, 250, 0.98)',
-                borderColor: theme === 'dark' ? 'rgba(214, 139, 66, 0.15)' : 'rgba(8, 43, 69, 0.1)',
+                background: theme === 'dark' ? 'rgba(18, 21, 28, 0.97)' : 'rgba(255, 255, 255, 0.97)',
+                borderColor: 'var(--border-dark)',
               }}
             >
               <div className="px-4 py-6 space-y-2">
@@ -274,11 +303,11 @@ export function Navigation() {
                       end={link.to === '/'}
                       onClick={() => setIsMobileMenuOpen(false)}
                       style={({ isActive }) => ({
-                        color: isActive ? 'var(--accent-gold)' : 'var(--text-secondary)',
-                        background: isActive ? 'rgba(214,139,66, 0.05)' : 'transparent',
-                        border: isActive ? '1px solid rgba(214,139,66, 0.2)' : '1px solid transparent',
+                        color: isActive ? 'var(--accent)' : 'var(--text-secondary)',
+                        background: isActive ? 'var(--accent-soft)' : 'transparent',
+                        border: isActive ? '1px solid var(--accent-border)' : '1px solid transparent',
                       })}
-                      className="block w-full px-4 py-3 rounded-lg text-base transition-all"
+                      className="block w-full px-4 py-3 rounded-lg text-base font-medium transition-all"
                     >
                       {link.label}
                     </NavLink>
@@ -288,10 +317,11 @@ export function Navigation() {
                   {/* Theme Toggle for Mobile */}
                   <button
                     onClick={toggleTheme}
-                    className="flex items-center justify-center space-x-2 w-full px-4 py-3 rounded-lg font-medium transition-all"
+                    className="flex items-center justify-center space-x-2 w-full px-4 py-3 rounded-lg font-medium border transition-all"
                     style={{
-                      background: 'var(--accent-gold)',
-                      color: theme === 'dark' ? '#0A0A0A' : '#FFFFFF',
+                      background: 'var(--bg-secondary)',
+                      borderColor: 'var(--border-dark)',
+                      color: 'var(--text-primary)',
                     }}
                   >
                     {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -321,7 +351,8 @@ export function Navigation() {
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.nav>
+        </nav>
+      </motion.header>
     </>
   );
 }

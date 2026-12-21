@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1000" height="1000" viewBox="0 0 1000 1000">
+<title>Bajpayee B monogram</title>
+<defs>
+<linearGradient id="navy"><stop stop-color="#0f172a"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+<linearGradient id="copper"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+</defs>
+<g id="B-monogram" transform="translate(0 0)">
+<path id="navy-lower-loop" fill="url(#navy)" d="M 462,474 C 620,453 764,493 770,625 C 777,736 688,817 578,817 L 303,817 C 448,775 572,723 574,633 C 577,554 518,499 462,474 Z"/>
+<path id="copper-ribbon-fold" fill="url(#fold)" d="M 294,183 L 555,183 C 644,183 701,237 702,306 C 704,423 621,504 486,505 C 350,504 254,562 220,667 C 217,589 273,530 353,483 C 418,445 454,403 455,333 C 455,250 394,205 294,183 Z"/>
+<path id="copper-upper-face" fill="url(#copper)" d="M 294,183 L 555,183 C 634,183 699,235 702,301 C 704,375 605,414 507,447 C 435,471 373,487 320,519 C 391,468 415,426 415,350 C 415,265 376,207 294,183 Z"/>
+</g></svg>

@@ -28,10 +28,11 @@ export function FloatingTalkButton() {
             <motion.div
               whileHover={{ scale: 1.07 }}
               whileTap={{ scale: 0.93 }}
-              className="flex items-center space-x-2 px-5 py-3.5 rounded-full shadow-2xl font-medium text-[#0A0A0A] text-sm"
+              className="flex items-center space-x-2 px-5 py-3.5 rounded-full shadow-2xl font-medium text-sm"
               style={{
-                background: 'linear-gradient(135deg, #D68B42, #E6A664)',
-                boxShadow: '0 8px 30px rgba(214,139,66,0.4)',
+                background: 'var(--cta-bg)',
+                color: 'var(--cta-text)',
+                boxShadow: '0 8px 30px rgba(99, 102, 241, 0.35)',
               }}
             >
               <MessageCircle className="w-4 h-4" />

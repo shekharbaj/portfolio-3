@@ -21,9 +21,9 @@ const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY'; // ← replace
 function SectionBadge({ children }: { children: React.ReactNode }) {
   return (
     <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border mb-5"
-      style={{ background: 'rgba(214,139,66,0.08)', borderColor: 'rgba(214,139,66,0.25)' }}>
-      <div className="w-1.5 h-1.5 rounded-full bg-[#D68B42]" />
-      <span className="text-xs text-[#D68B42] tracking-wider uppercase">{children}</span>
+      style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}>
+      <div className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+      <span className="text-xs text-[var(--accent)] tracking-wider uppercase">{children}</span>
     </div>
   );
 }
@@ -96,7 +96,7 @@ export function Contact() {
           className="text-center mb-16"
         >
           <SectionBadge>Contact</SectionBadge>
-          <h1 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15 }}>
+          <h1 className="mb-4" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15 }}>
             Let's Create Something{' '}
             <span className="italic" style={{ color: 'var(--accent-gold)' }}>
               Exceptional
@@ -120,18 +120,18 @@ export function Contact() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center justify-center text-center py-20 px-8 rounded-2xl border"
-                style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.25)' }}
+                style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.25)' }}
               >
                 <div className="text-5xl mb-6">🙏</div>
-                <h2 className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: '"DM Serif Display", serif', fontSize: '1.8rem' }}>
+                <h2 className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: '1.8rem' }}>
                   Thank You!
                 </h2>
                 <p className="mb-2" style={{ color: 'var(--text-secondary)' }}>Your message has been sent to bimal.sb@gmail.com.</p>
                 <p className="text-sm" style={{ color: 'var(--text-muted)' }}>I'll get back to you within 24–48 hours.</p>
                 <button
                   onClick={() => { setSubmitted(false); setFormState({ name: '', email: '', subject: '', message: '' }); }}
-                  className="mt-8 px-6 py-2.5 rounded-xl border text-[#D68B42] text-sm font-medium transition-all hover:bg-[#D68B42]/5"
-                  style={{ borderColor: 'rgba(214,139,66,0.35)' }}
+                  className="mt-8 px-6 py-2.5 rounded-xl border text-[var(--accent)] text-sm font-medium transition-all hover:bg-[var(--accent)]/5"
+                  style={{ borderColor: 'rgba(99,102,241,0.35)' }}
                 >
                   Send Another Message
                 </button>
@@ -144,7 +144,7 @@ export function Contact() {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="p-4 rounded-xl border text-sm"
-                    style={{ background: 'rgba(255,180,0,0.06)', borderColor: 'rgba(255,180,0,0.3)', color: '#E6A664' }}
+                    style={{ background: 'rgba(255,180,0,0.06)', borderColor: 'rgba(255,180,0,0.3)', color: 'var(--accent-hover)' }}
                   >
                     {error}
                   </motion.div>
@@ -153,7 +153,7 @@ export function Contact() {
                 {/* Name + Email row */}
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Name <span className="text-[#D68B42]">*</span></label>
+                    <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Name <span className="text-[var(--accent)]">*</span></label>
                     <input
                       type="text"
                       name="name"
@@ -162,12 +162,12 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="Your full name"
                       className="w-full px-4 py-3 rounded-xl border placeholder-[#888888] text-sm outline-none focus:ring-0 transition-all" style={{ color: 'var(--text-primary)', background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                      onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.5)'; }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.5)'; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Email <span className="text-[#D68B42]">*</span></label>
+                    <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Email <span className="text-[var(--accent)]">*</span></label>
                     <input
                       type="email"
                       name="email"
@@ -176,7 +176,7 @@ export function Contact() {
                       onChange={handleChange}
                       placeholder="your@email.com"
                       className="w-full px-4 py-3 rounded-xl border placeholder-[#888888] text-sm outline-none focus:ring-0 transition-all" style={{ color: 'var(--text-primary)', background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                      onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.5)'; }}
+                      onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.5)'; }}
                       onBlur={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                     />
                   </div>
@@ -192,14 +192,14 @@ export function Contact() {
                     onChange={handleChange}
                     placeholder="What's this about?"
                     className="w-full px-4 py-3 rounded-xl border placeholder-[#888888] text-sm outline-none focus:ring-0 transition-all" style={{ color: 'var(--text-primary)', background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.5)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.5)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                   />
                 </div>
 
                 {/* Message */}
                 <div className="space-y-2">
-                  <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Message <span className="text-[#D68B42]">*</span></label>
+                  <label className="block text-sm" style={{ color: 'var(--text-secondary)' }}>Message <span className="text-[var(--accent)]">*</span></label>
                   <textarea
                     name="message"
                     required
@@ -208,7 +208,7 @@ export function Contact() {
                     onChange={handleChange}
                     placeholder="Tell me about your project, goals, or just say hello..."
                     className="w-full px-4 py-3 rounded-xl border placeholder-[#888888] text-sm outline-none focus:ring-0 transition-all resize-none" style={{ color: 'var(--text-primary)', background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                    onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.5)'; }}
+                    onFocus={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.5)'; }}
                     onBlur={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                   />
                 </div>
@@ -250,7 +250,7 @@ export function Contact() {
           >
             {/* Availability badge */}
             <div className="p-5 rounded-2xl border"
-              style={{ background: 'rgba(214,139,66,0.04)', borderColor: 'rgba(214,139,66,0.2)' }}>
+              style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
               <div className="flex items-center space-x-2 mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
                 <span className="text-[#4ade80] text-sm font-medium">Open to Opportunities</span>
@@ -271,16 +271,16 @@ export function Contact() {
                   rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="flex items-start space-x-4 p-4 rounded-xl border transition-all group"
                   style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.3)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.3)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                 >
-                  <div className="p-2 rounded-lg text-[#D68B42] flex-shrink-0"
-                    style={{ background: 'rgba(214,139,66,0.1)' }}>
+                  <div className="p-2 rounded-lg text-[var(--accent)] flex-shrink-0"
+                    style={{ background: 'rgba(99,102,241,0.1)' }}>
                     {item.icon}
                   </div>
                   <div>
                     <p className="text-xs mb-0.5" style={{ color: 'var(--text-muted)' }}>{item.label}</p>
-                    <p className="text-sm group-hover:text-[#D68B42] transition-colors" style={{ color: 'var(--text-secondary)' }}>{item.value}</p>
+                    <p className="text-sm group-hover:text-[var(--accent)] transition-colors" style={{ color: 'var(--text-secondary)' }}>{item.value}</p>
                   </div>
                 </a>
               ))}
@@ -297,18 +297,18 @@ export function Contact() {
                   rel="noopener noreferrer"
                   className="flex items-center space-x-4 p-4 rounded-xl border transition-all group"
                   style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(214,139,66,0.3)'; }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.3)'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
                 >
-                  <div className="p-2 rounded-lg text-[#D68B42] flex-shrink-0"
-                    style={{ background: 'rgba(214,139,66,0.1)' }}>
+                  <div className="p-2 rounded-lg text-[var(--accent)] flex-shrink-0"
+                    style={{ background: 'rgba(99,102,241,0.1)' }}>
                     {social.icon}
                   </div>
                   <div className="flex-1">
                     <p className="text-xs mb-0.5" style={{ color: 'var(--text-muted)' }}>{social.label}</p>
-                    <p className="text-sm group-hover:text-[#D68B42] transition-colors" style={{ color: 'var(--text-secondary)' }}>{social.username}</p>
+                    <p className="text-sm group-hover:text-[var(--accent)] transition-colors" style={{ color: 'var(--text-secondary)' }}>{social.username}</p>
                   </div>
-                  <span className="text-xs group-hover:text-[#D68B42] transition-colors" style={{ color: 'var(--text-muted)' }}>↗</span>
+                  <span className="text-xs group-hover:text-[var(--accent)] transition-colors" style={{ color: 'var(--text-muted)' }}>↗</span>
                 </a>
               ))}
             </div>
