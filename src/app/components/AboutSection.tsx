@@ -47,7 +47,7 @@ export function AboutSection() {
               className="bg-white/[0.03] border border-[#D4AF37]/15 rounded-2xl p-8 lg:p-12 backdrop-blur-sm"
             >
               <p className="text-lg leading-relaxed text-gray-300">
-                Senior UX & Product Designer with <span className="text-[#D4AF37] font-semibold">15+ years of experience</span> designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <span className="text-[var(--text-primary)] font-semibold">Coforge Ltd</span>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
+                Senior UX & Product Designer with <span className="text-[#D4AF37] font-semibold">23+ years of experience</span> designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <span className="text-[var(--text-primary)] font-semibold">Coforge Ltd</span>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
               </p>
               <p className="text-lg leading-relaxed text-gray-300 mt-6">
                 Passionate about <span className="text-[#D4AF37] font-semibold">Design Systems</span>, <span className="text-[#D4AF37] font-semibold">Accessibility (WCAG/W3C)</span>, and delivering measurable impact for clients like <span className="text-[var(--text-primary)] font-semibold">Post Office UK</span> and <span className="text-[var(--text-primary)] font-semibold">APEX FAC UK</span>.
@@ -62,7 +62,7 @@ export function AboutSection() {
               className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-8"
             >
               {[
-                { value: '15+', label: 'Years Experience' },
+                { value: '23+', label: 'Years Experience' },
                 { value: '100+', label: 'Projects Delivered' },
                 { value: '50+', label: 'Happy Clients' },
                 { value: '3', label: 'Major Certifications' },

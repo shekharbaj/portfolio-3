@@ -117,7 +117,7 @@ export function ExperienceSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-lg text-gray-400 max-w-2xl mx-auto"
             >
-              15+ years of designing impactful digital experiences
+              23+ years of designing impactful digital experiences
             </motion.p>
           </div>
 

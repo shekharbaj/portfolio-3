@@ -84,7 +84,7 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl sm:text-2xl text-gray-300 max-w-3xl mx-auto"
           >
-            HFI CUA™ Certified | 15+ Years Crafting Human-Centered Digital Experiences
+            HFI CUA™ Certified | 23+ Years Crafting Human-Centered Digital Experiences
           </motion.p>
 
           {/* Description */}
@@ -106,7 +106,8 @@ export function HeroSection() {
           >
             <motion.button
               onClick={() => scrollToSection('work')}
-              className="group flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black rounded-lg font-medium hover:shadow-xl hover:shadow-[#D4AF37]/30 transition-all"
+              className="group flex items-center space-x-2 px-8 py-4 rounded-lg font-medium hover:shadow-xl hover:shadow-[var(--accent)]/30 transition-all"
+              style={{ background: 'var(--cta-bg)', color: 'var(--cta-text)' }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >

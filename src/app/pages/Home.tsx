@@ -28,44 +28,74 @@ const bentoProjects = [
     domain: 'AI Governance · Explainable UX',
     impact: '60% faster alert triage and auditable human-in-the-loop AI trust for global banks.',
     image: '/portfolio/Trust AI/home.png',
+    device: 'desktop',
     isTopAligned: true,
     tags: ['Non-Deterministic UX', 'Guardrails', 'WCAG 2.1 AA'],
   },
   {
-    id: '22',
-    title: 'Coforge AI Studio',
+    id: '26',
+    title: 'British Airways',
     span: 'lg:col-span-5',
     role: 'Lead UX · AICoE',
-    year: '2025',
+    year: '2022',
     domain: 'Conversational UI · AI Lifecycle',
-    impact: 'Unified prompt libraries, agentic memory, and model governance in one workspace.',
-    image: '/portfolio/AI Studio/Dashboard.png',
+    impact: 'A clearer mobile booking journey from biometric sign-in to fare comparison and payment.',
+    image: '/portfolio/British Airways/Home _ 1.2.png',
+    device: 'mobile',
     isTopAligned: true,
-    tags: ['Prompt Systems', 'AI Studio', 'Enterprise'],
+    tags: ['Mobile Flow', 'Biometric Auth', 'Checkout'],
   },
   {
     id: '5',
     title: 'APEX FAC UK',
-    span: 'lg:col-span-5',
+    span: 'lg:col-span-7',
     role: 'Senior Product Designer',
     year: '2024',
     domain: 'Institutional Fintech · Design System',
     impact: '50% faster task completion across dense real-time fund telemetry dashboards.',
     image: '/portfolio/APEX/FAC-Fund-Manager-Dashboard.png',
+    device: 'desktop',
     isTopAligned: true,
     tags: ['60+ Components', 'Fintech', 'Audit Trails'],
   },
   {
     id: '4',
     title: 'Post Office UK',
-    span: 'lg:col-span-7',
+    span: 'lg:col-span-5',
     role: 'Senior UX Architect',
     year: '2023',
     domain: 'Service Architecture · Accessibility',
     impact: '100% WCAG 2.1 AA compliant counter & back-office operations across 11,500+ branches.',
     image: '/portfolio/post office/Counter Terminal home-2.jpg',
+    device: 'desktop',
     isTopAligned: false,
     tags: ['WCAG 2.1 AA', 'Service Design', 'Design System'],
+  },
+  {
+    id: '12',
+    title: 'Together',
+    span: 'lg:col-span-5',
+    role: 'UX Designer · Researcher',
+    year: '2023',
+    domain: 'Mobile App · Culture & Arts',
+    impact: 'A cross-platform art discovery experience connecting curators, visitors, and galleries.',
+    image: '/portfolio/Together/Mobile Landing Page.png',
+    device: 'mobile',
+    isTopAligned: true,
+    tags: ['Mobile Flow', 'QR Discovery', 'Research'],
+  },
+  {
+    id: '26',
+    title: 'British Airways',
+    span: 'lg:col-span-7',
+    role: 'Lead UX Designer',
+    year: '2022',
+    domain: 'Mobile App · Travel',
+    impact: 'A clearer mobile booking journey from biometric sign-in to fare comparison and payment.',
+    image: '/portfolio/British Airways/Home _ 1.2.png',
+    device: 'mobile',
+    isTopAligned: true,
+    tags: ['Mobile Flow', 'Biometric Auth', 'Checkout'],
   },
 ];
 
@@ -94,13 +124,13 @@ const capabilities = [
   },
   {
     icon: <Code2 className="w-5 h-5" />,
-    title: 'Design-to-Code Prototyping',
+    title: 'Design Leadership & Prototyping',
     summary:
-      'Bridging design intent and production code with interactive React prototypes, live state models, and AI-assisted workflows.',
+      'Turning product strategy into believable, testable experiences—and giving teams enough clarity to move from a design decision to a shipped system.',
     highlights: [
       'Figma · Cursor · MCP design-to-code pipelines',
-      'Interactive React, TypeScript & Tailwind prototypes',
-      'Rapid usability validation with real data states',
+      'Interactive React, TypeScript & Tailwind prototypes for alignment',
+      'Design critique, stakeholder storytelling, and rapid validation',
     ],
   },
 ];
@@ -170,6 +200,15 @@ export function Home() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-7">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              className="text-xs uppercase tracking-[0.2em]"
+              style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}
+            >
+              Bimlendu Shekhar Bajpayee · Portfolio
+            </motion.p>
             {/* Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -200,8 +239,8 @@ export function Home() {
                 color: 'var(--text-primary)',
               }}
             >
-              Designing non-deterministic{' '}
-              <span style={{ color: 'var(--accent)' }}>AI experiences</span> &amp; scalable enterprise systems.
+              I design{' '}
+              <span style={{ color: 'var(--accent)' }}>high-trust systems</span> for moments when the answer is not obvious.
             </motion.h1>
 
             {/* Concise 1-sentence intro */}
@@ -216,7 +255,7 @@ export function Home() {
                 color: 'var(--text-muted)',
               }}
             >
-              15+ years bridging human factors (HFI CUA™), conversational AI, and WCAG 2.1 AA design
+              23+ years bridging human factors (HFI CUA™), conversational AI, and WCAG 2.1 AA design
               systems for global banks, government services, and enterprise AI platforms.
             </motion.p>
 
@@ -276,9 +315,9 @@ export function Home() {
             >
               {[
                 { metric: '13+ AI', label: 'Products Shipped (AICoE)' },
-                { metric: '15+ Yrs', label: 'Enterprise & Fintech UX' },
+                { metric: '23+ Yrs', label: 'Enterprise & Fintech UX' },
                 { metric: 'HFI CUA™', label: 'Certified Usability Analyst' },
-                { metric: 'WCAG AA', label: '11,500+ UK Branches' },
+                { metric: 'At scale', label: 'WCAG AA across 11,500+ UK branches' },
               ].map((stat) => (
                 <div key={stat.metric}>
                   <p
@@ -298,6 +337,16 @@ export function Home() {
       </section>
 
       {/* ─── SELECTED WORK — BENTO GRID SHOWCASE ─── */}
+      <section className="border-y" style={{ borderColor: 'var(--border-dark)', background: 'var(--bg-secondary)' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="grid sm:grid-cols-3 gap-5 text-sm">
+            <div><p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>The work</p><p style={{ color: 'var(--text-secondary)' }}>Real product challenges, not just polished screens.</p></div>
+            <div><p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>My role</p><p style={{ color: 'var(--text-secondary)' }}>Lead UX, systems thinking, and design-to-code collaboration.</p></div>
+            <div><p className="text-[11px] uppercase tracking-widest mb-1" style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}>Start here</p><p style={{ color: 'var(--text-secondary)' }}>Open a case study to see the problem, decisions, and outcome.</p></div>
+          </div>
+        </div>
+      </section>
+
       <section ref={bentoRef} className="py-20 lg:py-24 border-t" style={{ borderColor: 'var(--border-dark)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
@@ -317,8 +366,11 @@ export function Home() {
                   color: 'var(--text-primary)',
                 }}
               >
-                AI systems, fintech &amp; large-scale platforms
+                Case studies from the work
               </h2>
+              <p className="max-w-xl mt-3 text-sm" style={{ color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                A focused edit of AI governance, institutional fintech, and service design projects. Each case study is a record of the thinking behind the interface.
+              </p>
             </div>
 
             <Link
@@ -333,7 +385,10 @@ export function Home() {
 
           {/* Asymmetric Bento Grid */}
           <div className="grid lg:grid-cols-12 gap-5">
-            {bentoProjects.map((project, idx) => (
+            {bentoProjects
+              .filter((project, projectIndex, allProjects) => project.title !== 'Together' && allProjects.findIndex((candidate) => candidate.title === project.title) === projectIndex)
+              .sort((a, b) => ({ 'Coforge Trust AI': 1, 'British Airways': 2, 'Post Office UK': 3, 'APEX FAC UK': 4 }[a.title] ?? 99) - ({ 'Coforge Trust AI': 1, 'British Airways': 2, 'Post Office UK': 3, 'APEX FAC UK': 4 }[b.title] ?? 99))
+              .map((project, idx) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 16 }}
@@ -349,25 +404,29 @@ export function Home() {
                     borderColor: 'var(--border-dark)',
                   }}
                 >
-                  {/* High-contrast preview frame */}
+                  {/* Device-context preview: the work is shown in the medium it was designed for. */}
                   <div
-                    className="relative aspect-[16/10] overflow-hidden border-b"
-                    style={{ borderColor: 'var(--border-dark)', background: 'var(--bg-primary)' }}
+                    className={`relative overflow-hidden border-b flex items-center justify-center ${project.device === 'mobile' ? 'aspect-[16/12] p-8 sm:p-10' : 'aspect-[16/10] p-5 sm:p-7'}`}
+                    style={{ borderColor: 'var(--border-dark)', background: 'radial-gradient(circle at 50% 25%, var(--accent-soft), var(--bg-primary) 68%)' }}
                   >
-                    <ImageWithFallback
-                      src={project.image}
-                      alt={project.title}
-                      className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                        project.isTopAligned ? 'object-top' : 'object-center'
-                      }`}
-                    />
-                    <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                      style={{
-                        background:
-                          'linear-gradient(to top, rgba(99, 102, 241, 0.14), transparent 60%)',
-                      }}
-                    />
+                    <div className="absolute inset-5 rounded-xl border opacity-40 rotate-[-3deg]" style={{ borderColor: 'var(--accent-border)', background: 'linear-gradient(135deg, var(--accent-soft), transparent 55%)' }} />
+                    <div className="absolute top-4 left-4 z-20 px-2 py-1 rounded-md text-[10px] border" style={{ color: '#ffffff', borderColor: 'var(--accent-border)', background: 'rgba(11,13,17,.84)', fontFamily: 'var(--font-mono)' }}>
+                      SELECTED / {String(idx + 1).padStart(2, '0')}
+                    </div>
+                    {project.device === 'mobile' ? (
+                      <div className="relative h-full max-h-[300px] aspect-[9/18.5] rounded-[1.3rem] border-[5px] shadow-2xl overflow-hidden transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-1" style={{ borderColor: '#2b3140', background: '#080a0f', boxShadow: '0 18px 40px rgba(0,0,0,.4)' }}>
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-3 rounded-b-xl z-10" style={{ background: '#2b3140' }} />
+                        <ImageWithFallback src={project.image} alt={`${project.title} mobile interface`} className={`w-full h-full object-cover ${project.isTopAligned ? 'object-top' : 'object-center'}`} />
+                      </div>
+                    ) : (
+                      <div className="w-full rounded-lg border p-1.5 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1" style={{ borderColor: '#2b3140', background: '#202532', boxShadow: '0 18px 40px rgba(0,0,0,.38)' }}>
+                        <div className="flex items-center gap-1.5 px-1.5 pb-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#ff6b6b]" /><span className="w-1.5 h-1.5 rounded-full bg-[#ffd166]" /><span className="w-1.5 h-1.5 rounded-full bg-[#72d572]" /><span className="ml-2 h-1.5 w-1/4 rounded-full" style={{ background: '#3a4253' }} /></div>
+                        <div className="overflow-hidden rounded-sm aspect-[16/9]" style={{ background: 'var(--bg-primary)' }}><ImageWithFallback src={project.image} alt={`${project.title} desktop interface`} className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${project.isTopAligned ? 'object-top' : 'object-center'}`} /></div>
+                      </div>
+                    )}
+                    <div className="absolute bottom-3 left-4 px-2 py-1 rounded-md text-[10px] border backdrop-blur-sm" style={{ color: '#ffffff', borderColor: 'rgba(255,255,255,.28)', background: 'rgba(11,13,17,.84)', fontFamily: 'var(--font-mono)' }}>
+                      {project.device === 'mobile' ? 'MOBILE FLOW' : 'DESKTOP SYSTEM'}
+                    </div>
                   </div>
 
                   {/* Card body */}
@@ -377,9 +436,9 @@ export function Home() {
                         className="flex flex-wrap items-center justify-between gap-2 text-[11px]"
                         style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}
                       >
-                        <span style={{ color: 'var(--accent)' }}>{project.domain}</span>
+                        <span style={{ color: 'var(--accent)' }}>Case study {String(idx + 1).padStart(2, '0')} · {project.id === '26' ? 'Mobile App · Travel' : project.domain}</span>
                         <span>
-                          {project.role} · {project.year}
+                          {project.id === '26' ? 'Lead UX Designer' : project.role} · {project.year}
                         </span>
                       </div>
 
@@ -424,7 +483,7 @@ export function Home() {
                   </div>
                 </Link>
               </motion.div>
-            ))}
+              ))}
           </div>
         </div>
       </section>
@@ -444,7 +503,7 @@ export function Home() {
                 className="text-xs uppercase tracking-widest mb-2.5"
                 style={{ color: 'var(--accent)', fontFamily: 'var(--font-mono)' }}
               >
-                Capabilities &amp; Stack
+                How I approach the work
               </p>
               <h2
                 style={{
@@ -455,7 +514,7 @@ export function Home() {
                   color: 'var(--text-primary)',
                 }}
               >
-                Craft built for non-deterministic systems
+                The lenses I bring to complex products
               </h2>
             </div>
 
@@ -566,7 +625,7 @@ export function Home() {
                   ambiguity that erode user trust if treated like standard CRUD interfaces.
                 </p>
                 <p style={{ color: 'var(--text-muted)' }}>
-                  Over 15+ years — from leading a 9-year design practice at TI Infotech to directing
+                  Over 23+ years — from leading a 9-year design practice at TI Infotech to directing
                   UX across 13+ products in Coforge&apos;s AI Centre of Excellence — my focus has been
                   grounding complex systems in human-centered rigor: clear mental models, explainable
                   AI guardrails, and accessible, token-driven design systems.
@@ -608,7 +667,7 @@ export function Home() {
                       Bimlendu Shekhar Bajpayee
                     </p>
                     <p className="text-[11px]" style={{ color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                      Coforge AICoE · Noida, India
+                      Noida, India
                     </p>
                   </div>
                   <span
@@ -620,7 +679,7 @@ export function Home() {
                       fontFamily: 'var(--font-mono)',
                     }}
                   >
-                    15+ YRS
+                    23+ YRS
                   </span>
                 </div>
               </div>

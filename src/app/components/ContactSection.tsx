@@ -231,7 +231,8 @@ export function ContactSection() {
 
                     <motion.button
                       type="submit"
-                      className="w-full flex items-center justify-center space-x-2 px-6 py-4 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black rounded-lg font-medium hover:shadow-xl hover:shadow-[#D4AF37]/30 transition-all"
+                      className="w-full flex items-center justify-center space-x-2 px-6 py-4 rounded-lg font-medium hover:shadow-xl hover:shadow-[var(--accent)]/30 transition-all"
+                      style={{ background: 'var(--cta-bg)', color: 'var(--cta-text)' }}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >

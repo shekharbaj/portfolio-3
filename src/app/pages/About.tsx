@@ -219,13 +219,36 @@ function parseDuration(period: string): string {
 /* ── data ── */
 const skillGroups = [
   {
-    title: 'Core UX Skills', icon: <BookOpen className="w-4 h-4" />, skills: ['Wireframing', 'Prototyping', 'Design Systems', 'Design Thinking', 'User Research', 'Information Architecture', 'Responsive Web Design', 'Usability Testing', 'Storytelling', 'Accessibility (WCAG)'],
+    title: 'Core UX Skills', icon: <BookOpen className="w-4 h-4" />, skills: [
+      'Accessibility (WCAG)',
+      'Accessibility audits',
+      'Auto-layout',
+      'Component libraries',
+      'Design governance',
+      'Design Systems',
+      'Design Thinking',
+      'Design tokens',
+      'Heuristic evaluation',
+      'Inclusive design',
+      'Information architecture',
+      'Interaction design',
+      'Pattern libraries',
+      'Prototyping',
+      'Responsive design',
+      'Responsive Web Design',
+      'Storytelling',
+      'Usability testing',
+      'User journeys',
+      'User Research',
+      'WCAG 2.1 AA/AAA',
+      'Wireframing',
+    ],
   }, {
-    title: 'Design Tools', icon: <Cpu className="w-4 h-4" />, skills: ['Figma', 'Adobe XD', 'Balsamiq', 'Photoshop', 'Illustrator'],
+    title: 'Design Tools', icon: <Cpu className="w-4 h-4" />, skills: ['Adobe XD', 'Azure DevOps', 'Balsamiq', 'Confluence', 'Figma', 'Illustrator', 'Jira', 'Miro', 'Photoshop'],
   }, {
-    title: 'Development', icon: <Cpu className="w-4 h-4" />, skills: ['HTML', 'CSS / SASS', 'JavaScript'],
+    title: 'Development', icon: <Cpu className="w-4 h-4" />, skills: ['CSS / SASS', 'HTML', 'JavaScript'],
   }, {
-    title: 'Other', icon: <Award className="w-4 h-4" />, skills: ['Agile', 'Google Analytics', 'Confluence'],
+    title: 'Other', icon: <Award className="w-4 h-4" />, skills: ['Agile/Scrum', 'Design leadership', 'Design reviews', 'Google Analytics', 'Mentoring', 'Stakeholder communication', 'Workshop facilitation'],
   },
 ];
 
@@ -461,7 +484,7 @@ export function About() {
                 Bimlendu Shekhar Bajpayee
               </h2>
               <p style={{ lineHeight: 1.9, color: 'var(--text-secondary)' }}>
-                Senior UX & Product Designer with <strong className="text-[var(--accent)]">15+ years</strong> of experience designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <strong style={{ color: 'var(--text-primary)' }}>Coforge Ltd</strong>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
+                Senior UX & Product Designer with <strong className="text-[var(--accent)]">23+ years</strong> of experience designing intuitive, scalable, and user-centered digital products across web, mobile, and tablet platforms. Currently working at <strong style={{ color: 'var(--text-primary)' }}>Coforge Ltd</strong>, I specialize in translating complex business requirements into simple, elegant user experiences using Design Thinking and Human-Centered Design principles.
               </p>
               <p style={{ lineHeight: 1.9, color: 'var(--text-muted)' }}>
                 Passionate about <strong className="text-[var(--accent)]">Design Systems</strong>, <strong className="text-[var(--accent)]">Accessibility (WCAG/W3C)</strong>, and delivering measurable impact for clients like <strong style={{ color: 'var(--text-primary)' }}>Post Office UK</strong> and <strong style={{ color: 'var(--text-primary)' }}>APEX FAC UK</strong>. My work bridges the gap between complex business requirements and delightful user experiences.
@@ -500,7 +523,7 @@ export function About() {
             >
               <h3 className="text-[var(--accent)] text-sm uppercase tracking-widest">Quick Facts</h3>
               {[
-                { label: 'Location', value: 'Noida, Delhi, India' }, { label: 'Currently at', value: 'Coforge Ltd' }, { label: 'Experience', value: '15+ Years' }, { label: 'Certification', value: 'HFI CUA™' }, { label: 'Email', value: 'bimal.sb@gmail.com' }, { label: 'Phone', value: '+91-9717463399' }, ].map((item) => (
+                { label: 'Location', value: 'Noida, Delhi, India' }, { label: 'Currently at', value: 'Coforge Ltd' }, { label: 'Experience', value: '23+ Years' }, { label: 'Certification', value: 'HFI CUA™' }, { label: 'Email', value: 'bimal.sb@gmail.com' }, { label: 'Phone', value: '+91-9717463399' }, ].map((item) => (
                 <div key={item.label} className="flex justify-between items-start border-b pb-3" style={{ borderColor: 'var(--border-dark)' }}>
                   <span className="text-sm" style={{ color: 'var(--text-muted)' }}>{item.label}</span>
                   <span className="text-sm text-right ml-4" style={{ color: 'var(--text-secondary)' }}>{item.value}</span>
@@ -609,7 +632,7 @@ export function About() {
                   <div className="hidden sm:flex absolute left-0 top-2 w-8 h-8 rounded-full items-center justify-center border-2 z-10"
                     style={{
                       background: exp.isCurrent ? 'linear-gradient(135deg, var(--accent), var(--accent-hover))' : 'var(--bg-card)', borderColor: exp.isCurrent ? 'var(--accent)' : 'var(--border-dark)', }}>
-                    {exp.isCurrent && <div className="w-2 h-2 rounded-full bg-[#0A0A0A]" />}
+                    {exp.isCurrent && <div className="w-2 h-2 rounded-full bg-white" />}
                   </div>
 
                   <div className="p-6 rounded-2xl border transition-all duration-300"
@@ -622,7 +645,7 @@ export function About() {
                       </div>
                       <div className="flex items-center space-x-2">
                         {exp.isCurrent && (
-                          <span className="px-2 py-0.5 rounded-full text-xs text-[#0A0A0A] font-medium"
+                          <span className="px-2 py-0.5 rounded-full text-xs text-white font-medium"
                             style={{ background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))' }}>
                             Current
                           </span>

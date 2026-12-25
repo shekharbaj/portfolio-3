@@ -252,8 +252,8 @@ export function Contact() {
             <div className="p-5 rounded-2xl border"
               style={{ background: 'rgba(99,102,241,0.04)', borderColor: 'rgba(99,102,241,0.2)' }}>
               <div className="flex items-center space-x-2 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#4ade80] animate-pulse" />
-                <span className="text-[#4ade80] text-sm font-medium">Open to Opportunities</span>
+                <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: '#16a34a' }} />
+                <span className="text-sm font-medium" style={{ color: '#15803d' }}>Open to Opportunities</span>
               </div>
               <p className="text-sm" style={{ lineHeight: 1.7, color: 'var(--text-muted)' }}>
                 Available for freelance UX projects, full-time roles, and consulting engagements. Typical response time: <strong style={{ color: 'var(--text-secondary)' }}>24 hours</strong>.
@@ -286,32 +286,6 @@ export function Contact() {
               ))}
             </div>
 
-            {/* Social links */}
-            <div className="space-y-4">
-              <h3 className="text-xs uppercase tracking-widest" style={{ color: 'var(--text-secondary)' }}>Social Profiles</h3>
-              {socialLinks.map((social) => (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-4 p-4 rounded-xl border transition-all group"
-                  style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border-dark)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'rgba(99,102,241,0.3)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-dark)'; }}
-                >
-                  <div className="p-2 rounded-lg text-[var(--accent)] flex-shrink-0"
-                    style={{ background: 'rgba(99,102,241,0.1)' }}>
-                    {social.icon}
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs mb-0.5" style={{ color: 'var(--text-muted)' }}>{social.label}</p>
-                    <p className="text-sm group-hover:text-[var(--accent)] transition-colors" style={{ color: 'var(--text-secondary)' }}>{social.username}</p>
-                  </div>
-                  <span className="text-xs group-hover:text-[var(--accent)] transition-colors" style={{ color: 'var(--text-muted)' }}>↗</span>
-                </a>
-              ))}
-            </div>
           </motion.div>
         </div>
       </div>

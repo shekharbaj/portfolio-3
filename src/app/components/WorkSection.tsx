@@ -156,7 +156,7 @@ export function WorkSection() {
                     
                     {/* Hover Overlay */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <div className="flex items-center space-x-2 px-4 py-2 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black rounded-lg font-medium shadow-lg">
+                        <div className="flex items-center space-x-2 px-4 py-2 rounded-lg font-medium shadow-lg" style={{ background: 'var(--cta-bg)', color: '#fff' }}>
                         <span>View Details</span>
                         <ExternalLink className="w-4 h-4" />
                       </div>
@@ -275,7 +275,8 @@ export function WorkSection() {
                   href={selectedProject.behanceUrl || 'https://behance.net/shekharb'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black rounded-lg font-medium hover:shadow-lg hover:shadow-[#D4AF37]/30 transition-all"
+                  className="inline-flex items-center space-x-2 px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-[var(--accent)]/30 transition-all"
+                  style={{ background: 'var(--cta-bg)', color: '#fff' }}
                 >
                   <span>View on Behance</span>
                   <ExternalLink className="w-4 h-4" />

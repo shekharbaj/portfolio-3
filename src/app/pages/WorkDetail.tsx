@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ExternalLink, Lock, Mail, X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Lock, Mail, X, ChevronLeft, ChevronRight, ZoomIn, ShieldCheck, Workflow, Layers3 } from 'lucide-react';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { LaptopMockup } from '../components/LaptopMockup';
+import { PhoneMockup } from '../components/PhoneMockup';
 import { projects, getProjectSlug } from '../data/projects';
 import { projectLocalAssets } from '../data/projectAssets';
 import { projectVisuals } from '../data/projectVisuals';
@@ -15,6 +17,18 @@ import {
   ADAZCaseStudy,
   NearWalletCaseStudy,
 } from '../components/AdditionalCaseStudies';
+
+const detailHeroThemes: Record<string, { gradient: string; accent: string }> = {
+  '13': { gradient: 'linear-gradient(135deg, #eef2ff 0%, #ddd6fe 48%, #f5f3ff 100%)', accent: '#5b21b6' },
+  '5': { gradient: 'linear-gradient(135deg, #ecfeff 0%, #cffafe 48%, #f0fdfa 100%)', accent: '#0e7490' },
+  '4': { gradient: 'linear-gradient(135deg, #fff7ed 0%, #fed7aa 48%, #fffbeb 100%)', accent: '#c2410c' },
+  '12': { gradient: 'linear-gradient(135deg, #fdf2f8 0%, #fbcfe8 48%, #faf5ff 100%)', accent: '#be185d' },
+  '26': { gradient: 'linear-gradient(135deg, #eff6ff 0%, #bfdbfe 48%, #f0f9ff 100%)', accent: '#1d4ed8' },
+};
+
+function getDetailHeroTheme(projectId: string) {
+  return detailHeroThemes[projectId] ?? { gradient: 'linear-gradient(135deg, #f8fafc 0%, #cbd5e1 48%, #f1f5f9 100%)', accent: '#475569' };
+}
 
 export function WorkDetail() {
   const { id } = useParams<{ id: string }>();
@@ -82,50 +96,63 @@ export function WorkDetail() {
           </Link>
         </motion.div>
 
-        {/* Hero image */}
+        {/* Concept-led case study hero */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative rounded-2xl overflow-hidden mb-10 border"
-          style={{ borderColor: 'var(--border-dark)' }}
+          className="relative rounded-2xl overflow-hidden mb-10 border p-7 sm:p-10 lg:p-12"
+          style={{ borderColor: 'var(--border-dark)', background: getDetailHeroTheme(project.id).gradient }}
         >
-          <ImageWithFallback
-            src={resolvedImage}
-            alt={project.title}
-            className={`w-full aspect-[16/7] object-cover ${project.id === '13' ? 'object-top' : ''}`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#061D2F]/65 via-transparent to-transparent" />
-        </motion.div>
+          <div className="absolute -top-24 -right-16 w-80 h-80 rounded-full opacity-40 blur-3xl" style={{ background: getDetailHeroTheme(project.id).accent }} />
+          <div className="relative z-10 grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-center">
+            <div>
+              <div className="flex flex-wrap gap-2 mb-5">
+                {project.tags.slice(0, 3).map((tag) => (
+                  <span key={tag} className="px-3 py-1 text-[11px] rounded-full border" style={{ color: getDetailHeroTheme(project.id).accent, background: 'rgba(255,255,255,.45)', borderColor: `${getDetailHeroTheme(project.id).accent}35`, fontFamily: 'var(--font-mono)' }}>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <h1 className="mb-4" style={{ color: '#111827', fontFamily: 'var(--font-display)', fontSize: 'clamp(2.2rem, 5vw, 4.2rem)', lineHeight: 1.05, letterSpacing: '-0.04em' }}>
+                {project.title}
+              </h1>
+              <p style={{ maxWidth: '34rem', fontSize: '1.08rem', lineHeight: 1.65, color: '#334155' }}>
+                {project.description}
+              </p>
+              <div className="grid grid-cols-3 gap-3 mt-8 max-w-md">
+                {[
+                  { label: project.categories.includes('AI') ? 'AI Governance' : project.categories[0] ?? 'Product UX', Icon: ShieldCheck },
+                  { label: project.categories.includes('Fintech') ? 'Risk & Compliance' : 'User Flows', Icon: Workflow },
+                  { label: project.categories.includes('Mobile') ? 'Mobile Experience' : 'Design System', Icon: Layers3 },
+                ].map(({ label, Icon }) => (
+                  <div key={label} className="text-[11px] font-medium leading-snug" style={{ color: getDetailHeroTheme(project.id).accent }}>
+                    <Icon className="w-5 h-5 mb-2" strokeWidth={2.2} />
+                    {label}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mb-10"
-        >
-          {/* Tags row */}
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 text-xs rounded-full border text-[var(--accent)]"
-                style={{ background: 'rgba(99,102,241,0.08)', borderColor: 'rgba(99,102,241,0.25)' }}
-              >
-                {tag}
-              </span>
-            ))}
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="relative w-full flex flex-col items-center" style={{ transform: project.categories.includes('Mobile') ? 'rotate(2deg)' : 'rotate(-2deg)' }}>
+                {project.categories.includes('Mobile') ? (
+                <PhoneMockup
+                  src={resolvedImage}
+                  alt={`${project.title} interface`}
+                  className="relative z-10 w-full max-w-[210px]"
+                />
+                ) : (
+                  <LaptopMockup
+                    src={resolvedImage}
+                    alt={`${project.title} interface`}
+                    screenClassName={project.id === '13' ? 'object-top' : ''}
+                    className="relative z-10 w-[96%]"
+                  />
+                )}
+              </div>
+            </div>
           </div>
-
-          <h1
-            className="mb-3" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4.5vw, 3.5rem)', lineHeight: 1.2 }}
-          >
-            {project.title}
-          </h1>
-          <p style={{ fontSize: '1.05rem', lineHeight: 1.8, color: 'var(--text-secondary)' }}>
-            {project.description}
-          </p>
         </motion.div>
 
         {/* Context & Constraints Metadata Grid */}
