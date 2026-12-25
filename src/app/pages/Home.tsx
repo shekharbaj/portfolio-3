@@ -12,6 +12,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { PhoneMockup } from '../components/PhoneMockup';
 import heroPhotoAsset from '../../../assets/93990aa19c3272489a5a41e67a17b04d1f66abd4.png';
 import resumePdf from '../../imports/resume.pdf?url';
 import { getProjectSlug } from '../data/projects';
@@ -414,10 +415,11 @@ export function Home() {
                       SELECTED / {String(idx + 1).padStart(2, '0')}
                     </div>
                     {project.device === 'mobile' ? (
-                      <div className="relative h-full max-h-[300px] aspect-[9/18.5] rounded-[1.3rem] border-[5px] shadow-2xl overflow-hidden transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-1" style={{ borderColor: '#2b3140', background: '#080a0f', boxShadow: '0 18px 40px rgba(0,0,0,.4)' }}>
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-3 rounded-b-xl z-10" style={{ background: '#2b3140' }} />
-                        <ImageWithFallback src={project.image} alt={`${project.title} mobile interface`} className={`w-full h-full object-cover ${project.isTopAligned ? 'object-top' : 'object-center'}`} />
-                      </div>
+                      <PhoneMockup
+                        src={project.image}
+                        alt={`${project.title} mobile interface`}
+                        className="h-full max-h-[300px] transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-1"
+                      />
                     ) : (
                       <div className="w-full rounded-lg border p-1.5 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1" style={{ borderColor: '#2b3140', background: '#202532', boxShadow: '0 18px 40px rgba(0,0,0,.38)' }}>
                         <div className="flex items-center gap-1.5 px-1.5 pb-1.5"><span className="w-1.5 h-1.5 rounded-full bg-[#ff6b6b]" /><span className="w-1.5 h-1.5 rounded-full bg-[#ffd166]" /><span className="w-1.5 h-1.5 rounded-full bg-[#72d572]" /><span className="ml-2 h-1.5 w-1/4 rounded-full" style={{ background: '#3a4253' }} /></div>
